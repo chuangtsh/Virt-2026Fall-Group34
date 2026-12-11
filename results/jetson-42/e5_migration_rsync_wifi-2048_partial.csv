@@ -1,0 +1,3 @@
+size,rep,via,snapshot_mb,dump_s,transfer_s,restore_s,downtime_s,carry_s,ssh_s,gpu_save_s,criu_dump_s,gpu_restore_s,criu_restore_s,verify_ok
+2048,0,rsync,2048.3,3.2767,183.0399,3.5582,189.8748,0.0,0.5584,3.0237,0.0671,1.4251,0.0331,True
+2048,1,rsync,2048.3,3.7936,240.3256,2.0823,246.2016,0.0,0.5584,3.1213,0.057,1.4251,0.0412,True

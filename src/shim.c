@@ -8,6 +8,7 @@
 // app (same proxy after RESUME, or a new proxy started from the snapshot) accepts
 // the reconnection, and the interrupted call is sent again.
 #define _GNU_SOURCE
+#include <cublas_v2.h>
 #include <cuda_runtime_api.h>
 #include <errno.h>
 #include <pthread.h>
@@ -338,3 +339,37 @@ EXPORT const char *cudaGetErrorName(cudaError_t e) {
     }
 }
 EXPORT const char *cudaGetErrorString(cudaError_t e) { return cudaGetErrorName(e); }
+
+// ---------------------------------------------------------------- cuBLAS
+// cuBLAS does not go through the runtime API above: it carries its own copy of the CUDA
+// runtime, so its calls are forwarded one level up. Only what GEMM-based code such as
+// darknet needs. A handle is a number chosen here; it lives in the app's memory, so it
+// survives a checkpoint, and the proxy creates the real cuBLAS handle the first time it
+// sees the number (again after a restore). Settings such as streams or device-side
+// alpha/beta are not supported.
+
+static uint64_t blas_handles;
+
+EXPORT cublasStatus_t cublasCreate_v2(cublasHandle_t *handle) {
+    uint64_t id = __atomic_add_fetch(&blas_handles, 1, __ATOMIC_RELAXED);
+    rpc(OP_BLAS_CREATE, &id, 8, NULL, 0, NULL, 0);
+    *handle = (cublasHandle_t)(uintptr_t)id;
+    return CUBLAS_STATUS_SUCCESS;
+}
+
+EXPORT cublasStatus_t cublasDestroy_v2(cublasHandle_t handle) {
+    uint64_t id = (uint64_t)(uintptr_t)handle;
+    rpc(OP_BLAS_DESTROY, &id, 8, NULL, 0, NULL, 0);
+    return CUBLAS_STATUS_SUCCESS;
+}
+
+// Asynchronous like a kernel launch: errors show up on the next call that waits for a reply.
+EXPORT cublasStatus_t cublasSgemm_v2(cublasHandle_t handle, cublasOperation_t transa,
+                                     cublasOperation_t transb, int m, int n, int k,
+                                     const float *alpha, const float *A, int lda, const float *B,
+                                     int ldb, const float *beta, float *C, int ldc) {
+    gs_sgemm g = {(uint64_t)(uintptr_t)handle, (uint64_t)(uintptr_t)A, (uint64_t)(uintptr_t)B,
+                  (uint64_t)(uintptr_t)C, transa, transb, m, n, k, lda, ldb, ldc, *alpha, *beta};
+    rpc(OP_BLAS_SGEMM, &g, sizeof g, NULL, 0, NULL, 0);
+    return CUBLAS_STATUS_SUCCESS;
+}

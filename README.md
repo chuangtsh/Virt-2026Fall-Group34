@@ -1,6 +1,6 @@
 # GPU checkpoint and restore on Jetson (user-space, no driver support needed)
 
-**New here? Start with [HANDOFF.md](HANDOFF.md)** (status, blocker, next steps).
+**New here? Start with [HANDOFF.md](HANDOFF.md)** (status, results, what is left).
 
 Checkpoints a running CUDA program and restores it later, on the same board or
 another one, without changing the program. Plan and background:
@@ -20,15 +20,19 @@ https://claude.ai/artifact/27MQaUyWyyNrxHg4oC2L1i
 | `src/proxy.c` | `gpu-proxy`: owns the GPU, runs the calls, saves and restores GPU state |
 | `src/protocol.h` | Message format between the two |
 | `gpuckpt` | Controller: `run`, `dump`, `restore`, `status` |
-| `workloads/` | Test programs: `mlp_train` (neural-net training), `memfill` (fills N MB and verifies it) |
-| `scripts/bench.py` | Runs the experiments and writes CSV files to `results/<host>/` |
-| `scripts/install-criu-kernel.sh` | Installs the CRIU-enabled kernel next to the stock one on a Jetson |
-| `presentation/` | Talk slides ([open-slide](https://open-slide.dev)): deck in `slides/gpu-ckpt-jetson/index.tsx`; `npm install && npm run dev`, export with the Download menu in Chrome |
+| `workloads/` | Test programs: `mlp_train` (neural-net training), `memfill` (fills N MB and verifies it), `callbench` (times single CUDA calls) |
+| `scripts/bench.py` | Runs the experiments (E1–E11) and writes CSV files to `results/<host>/` |
+| `scripts/build-criu-kernel.sh`, `scripts/install-criu-kernel.sh` | Build the CRIU-enabled kernel and install it next to the stock one on a Jetson |
+| `scripts/make-sysroot.sh` | Copies the C runtime into one folder, so both boards map the same libc (see Migration) |
+| `scripts/build-darknet.sh`, `scripts/build-samples.sh` | Build darknet (YOLO, E10/E11) and NVIDIA's cuda-samples (E9), source unchanged |
+| `results/` | CSVs and logs per machine: `jetson-42`, `jetson-43`, `yoshi` (E7), `urithiru` (first laptop tests) |
+| `EXPERIMENTS.md` | Runbook and results of every experiment (Traditional Chinese) |
+| `presentation/` | Talk slides ([open-slide](https://open-slide.dev)): deck in `slides/gpu-ckpt-jetson/index.tsx`, exports in `export/`; `npm install && npm run dev` |
 
 ## Build
 
 ```bash
-make            # laptop: needs nvcc + g++-13;  Jetson: export PATH=/usr/local/cuda/bin:$PATH first
+make            # x86: needs nvcc (+ g++-13 for CUDA 12.4);  Jetson: export PATH=/usr/local/cuda/bin:$PATH first
 ```
 
 Workloads are built the normal way (`nvcc -cudart shared`); nothing in them knows about the shim.
@@ -46,12 +50,27 @@ SUDO_PASS=... ./gpuckpt restore /tmp/snap  # bring it back; it continues from th
 `--gpu-only` on `dump` and `restore` skips CRIU: the app stays alive but paused while
 the proxy is shut down and rebuilt from the snapshot. Use it where CRIU is unavailable.
 
-Migration: `dump` on one board, copy the snapshot folder (USB drive or `rsync`), `restore` on
-the other. Both boards need the same files at the same paths (same JetPack, same build).
+`CRIU=/opt/criu/sbin/criu` picks a CRIU build other than the one on PATH (JetPack 6 ships
+CRIU 3.16, which cannot restore glibc 2.35 programs; we use 4.3.1 built from source).
+`GPUCKPT_BUILD=DIR` picks the `gpu-proxy` and `libgpushim.so` to use (default: `build/`).
+
+Experiments: see [EXPERIMENTS.md](EXPERIMENTS.md).
+
+## Migration
+
+`dump` on one board, copy the snapshot folder with `rsync`, `restore` on the other. Both boards
+need the same files at the same paths (same JetPack, same build, project in the same folder), and
+the app's PID must be free on the target.
+
+CRIU refuses to restore when any mapped file has a different build-ID, and our two boards' glibc
+differ by one patch release. So make one sysroot (`scripts/make-sysroot.sh ~/gpuckpt/sysroot`),
+copy it to both boards, and start the app with `gpuckpt run --sysroot ~/gpuckpt/sysroot -- ...`.
 
 ## Limits (by design, for this project)
 
 - Supported: `cudaMalloc/Free`, `cudaMemcpy` (all directions), `cudaMemset`, kernel launches,
-  `cudaDeviceSynchronize`, `cudaMemGetInfo`, error queries. Everything runs on the default stream.
-- Not supported: `__device__`/`__constant__` variables, streams/events, cuBLAS/cuDNN/PyTorch.
+  `cudaDeviceSynchronize`, `cudaMemGetInfo`, error queries, and cuBLAS `cublasCreate`,
+  `cublasDestroy`, `cublasSgemm` (enough for darknet). Everything runs on the default stream.
+- Not supported: device property queries, `__device__`/`__constant__` variables, streams/events,
+  cuRAND, cuDNN, PyTorch. 1 of 31 NVIDIA cuda-samples can be checkpointed today (E9).
 - A checkpoint waits until the app makes its next CUDA call that needs an answer.

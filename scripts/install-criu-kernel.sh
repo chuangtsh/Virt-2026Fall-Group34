@@ -7,23 +7,48 @@
 # and adds one boot entry to /boot/extlinux/extlinux.conf (backup kept as
 # extlinux.conf.stock). The stock kernel, initrd and modules are not touched.
 #
-# usage: install-criu-kernel.sh [--default]   (--default boots the new kernel by default)
+# usage: install-criu-kernel.sh [--from DIR] [--default]
+#   --default   boots the new kernel by default
+#   --from DIR  installs a kernel already installed on another board instead of the build
+#               tree. DIR holds Image.criu and modules.tgz from that board, made there with
+#               tar czf modules.tgz -C /lib/modules 5.15.148-criu-tegra
+#               The initrd is still rebuilt from THIS board's /boot/initrd (boards differ).
 set -euo pipefail
-SRC=/home/vision/criu-kernel/Linux_for_Tegra/source
-K=$SRC/kernel/kernel-jammy-src
-LV=-criu-tegra
-REL=$(cat "$K/include/config/kernel.release")
-[ "$REL" = "5.15.148-criu-tegra" ] || { echo "unexpected kernel release '$REL'"; exit 1; }
+FROM="" DEFAULT=""
+while [ $# -gt 0 ]; do
+    case $1 in
+        --from) FROM=$2; shift 2 ;;
+        --default) DEFAULT=1; shift ;;
+        *) echo "usage: $0 [--from DIR] [--default]"; exit 1 ;;
+    esac
+done
+REL=5.15.148-criu-tegra
 [ "$(uname -r)" != "$REL" ] || { echo "already running $REL"; }
 
-echo "== 1. modules -> /lib/modules/$REL"
-make -s -C "$K" ARCH=arm64 LOCALVERSION=$LV INSTALL_MOD_STRIP=1 modules_install
-(cd "$SRC" && make -s KERNEL_HEADERS="$K" version=$LV INSTALL_MOD_STRIP=1 modules_install)
-depmod "$REL"
-echo "   $(find /lib/modules/$REL -name '*.ko' | wc -l) modules installed"
+if [ -z "$FROM" ]; then
+    SRC=/home/vision/criu-kernel/Linux_for_Tegra/source
+    K=$SRC/kernel/kernel-jammy-src
+    LV=-criu-tegra
+    [ "$(cat "$K/include/config/kernel.release")" = "$REL" ] || { echo "unexpected kernel release in $K"; exit 1; }
 
-echo "== 2. kernel image -> /boot/Image.criu"
-cp "$K/arch/arm64/boot/Image" /boot/Image.criu
+    echo "== 1. modules -> /lib/modules/$REL"
+    make -s -C "$K" ARCH=arm64 LOCALVERSION=$LV INSTALL_MOD_STRIP=1 modules_install
+    (cd "$SRC" && make -s KERNEL_HEADERS="$K" version=$LV INSTALL_MOD_STRIP=1 modules_install)
+    depmod "$REL"
+    echo "   $(find /lib/modules/$REL -name '*.ko' | wc -l) modules installed"
+
+    echo "== 2. kernel image -> /boot/Image.criu"
+    cp "$K/arch/arm64/boot/Image" /boot/Image.criu
+else
+    [ ! -e "/lib/modules/$REL" ] || { echo "/lib/modules/$REL already exists; not overwriting"; exit 1; }
+    echo "== 1. modules -> /lib/modules/$REL (from $FROM/modules.tgz)"
+    tar xzf "$FROM/modules.tgz" -C /lib/modules
+    depmod "$REL"
+    echo "   $(find /lib/modules/$REL -name '*.ko' | wc -l) modules installed"
+
+    echo "== 2. kernel image -> /boot/Image.criu (from $FROM)"
+    cp "$FROM/Image.criu" /boot/Image.criu
+fi
 
 echo "== 3. initrd -> /boot/initrd.criu (NVIDIA's initrd with its modules swapped for the new build)"
 T=$(mktemp -d)
@@ -60,7 +85,7 @@ text = text[:end] + "\n" + entry + text[end:]
 open(conf, "w").write(text)
 EOF
 fi
-if [ "${1:-}" = "--default" ]; then
+if [ -n "$DEFAULT" ]; then
     sed -i 's/^DEFAULT .*/DEFAULT criu/' $CONF
 fi
 grep -E "^(DEFAULT|LABEL)" $CONF

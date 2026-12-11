@@ -1,0 +1,80 @@
+=== E1 full 16:57:06
+{'rep': 0, 'mode': 'full', 'paused_after_iter': '80', 'identical': True}
+{'rep': 1, 'mode': 'full', 'paused_after_iter': '180', 'identical': True}
+{'rep': 2, 'mode': 'full', 'paused_after_iter': '260', 'identical': True}
+{'rep': 3, 'mode': 'full', 'paused_after_iter': '360', 'identical': True}
+{'rep': 4, 'mode': 'full', 'paused_after_iter': '460', 'identical': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e1_correctness_full.csv
+=== E2 nvme 16:57:27
+{'mb': 64, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 64.3, 'gpu_save_s': 0.1537, 'dump_total_s': 0.2326, 'criu_dump_s': 0.0623, 'gpu_restore_s': 0.1027, 'criu_restore_s': 0.0361, 'restore_total_s': 0.1396, 'verify_ok': True}
+{'mb': 64, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 64.3, 'gpu_save_s': 0.1561, 'dump_total_s': 0.2296, 'criu_dump_s': 0.0608, 'gpu_restore_s': 0.1128, 'criu_restore_s': 0.03, 'restore_total_s': 0.1439, 'verify_ok': True}
+{'mb': 64, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 64.3, 'gpu_save_s': 0.1558, 'dump_total_s': 0.2291, 'criu_dump_s': 0.0597, 'gpu_restore_s': 0.1063, 'criu_restore_s': 0.0335, 'restore_total_s': 0.1408, 'verify_ok': True}
+{'mb': 64, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 64.3, 'gpu_save_s': 0.1625, 'dump_total_s': 0.2395, 'criu_dump_s': 0.0604, 'gpu_restore_s': 0.1153, 'criu_restore_s': 0.0336, 'restore_total_s': 0.1499, 'verify_ok': True}
+{'mb': 64, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 64.3, 'gpu_save_s': 0.1359, 'dump_total_s': 0.2112, 'criu_dump_s': 0.0614, 'gpu_restore_s': 0.1122, 'criu_restore_s': 0.034, 'restore_total_s': 0.1473, 'verify_ok': True}
+{'mb': 256, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 256.3, 'gpu_save_s': 0.4833, 'dump_total_s': 0.5767, 'criu_dump_s': 0.0597, 'gpu_restore_s': 0.2033, 'criu_restore_s': 0.0329, 'restore_total_s': 0.2371, 'verify_ok': True}
+{'mb': 256, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 256.3, 'gpu_save_s': 0.4933, 'dump_total_s': 0.5839, 'criu_dump_s': 0.0559, 'gpu_restore_s': 0.2035, 'criu_restore_s': 0.0311, 'restore_total_s': 0.2359, 'verify_ok': True}
+{'mb': 256, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 256.3, 'gpu_save_s': 0.4512, 'dump_total_s': 0.5463, 'criu_dump_s': 0.0577, 'gpu_restore_s': 0.2063, 'criu_restore_s': 0.0325, 'restore_total_s': 0.24, 'verify_ok': True}
+{'mb': 256, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 256.3, 'gpu_save_s': 0.4793, 'dump_total_s': 0.5668, 'criu_dump_s': 0.0497, 'gpu_restore_s': 0.2078, 'criu_restore_s': 0.0314, 'restore_total_s': 0.2404, 'verify_ok': True}
+{'mb': 256, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 256.3, 'gpu_save_s': 0.4624, 'dump_total_s': 0.5476, 'criu_dump_s': 0.0501, 'gpu_restore_s': 0.2077, 'criu_restore_s': 0.0311, 'restore_total_s': 0.2397, 'verify_ok': True}
+{'mb': 512, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9022, 'dump_total_s': 1.004, 'criu_dump_s': 0.0511, 'gpu_restore_s': 0.333, 'criu_restore_s': 0.0326, 'restore_total_s': 0.3665, 'verify_ok': True}
+{'mb': 512, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 512.3, 'gpu_save_s': 0.846, 'dump_total_s': 0.9557, 'criu_dump_s': 0.0617, 'gpu_restore_s': 0.3361, 'criu_restore_s': 0.0329, 'restore_total_s': 0.37, 'verify_ok': True}
+{'mb': 512, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9176, 'dump_total_s': 1.0399, 'criu_dump_s': 0.0614, 'gpu_restore_s': 0.3276, 'criu_restore_s': 0.0319, 'restore_total_s': 0.3604, 'verify_ok': True}
+{'mb': 512, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9024, 'dump_total_s': 1.0332, 'criu_dump_s': 0.0521, 'gpu_restore_s': 0.3363, 'criu_restore_s': 0.0325, 'restore_total_s': 0.3697, 'verify_ok': True}
+{'mb': 512, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 512.3, 'gpu_save_s': 0.8732, 'dump_total_s': 0.9674, 'criu_dump_s': 0.0541, 'gpu_restore_s': 0.3353, 'criu_restore_s': 0.0335, 'restore_total_s': 0.3704, 'verify_ok': True}
+{'mb': 1024, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 1024.3, 'gpu_save_s': 1.6327, 'dump_total_s': 1.7725, 'criu_dump_s': 0.0559, 'gpu_restore_s': 0.6879, 'criu_restore_s': 0.0322, 'restore_total_s': 0.7212, 'verify_ok': True}
+{'mb': 1024, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 1024.3, 'gpu_save_s': 1.5309, 'dump_total_s': 1.6871, 'criu_dump_s': 0.0516, 'gpu_restore_s': 0.689, 'criu_restore_s': 0.0326, 'restore_total_s': 0.7225, 'verify_ok': True}
+{'mb': 1024, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 1024.3, 'gpu_save_s': 1.5977, 'dump_total_s': 1.727, 'criu_dump_s': 0.0534, 'gpu_restore_s': 0.6894, 'criu_restore_s': 0.0331, 'restore_total_s': 0.7239, 'verify_ok': True}
+{'mb': 1024, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 1024.3, 'gpu_save_s': 1.5427, 'dump_total_s': 1.6868, 'criu_dump_s': 0.0549, 'gpu_restore_s': 0.6909, 'criu_restore_s': 0.0329, 'restore_total_s': 0.7247, 'verify_ok': True}
+{'mb': 1024, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 1024.3, 'gpu_save_s': 1.5757, 'dump_total_s': 1.6969, 'criu_dump_s': 0.0649, 'gpu_restore_s': 0.693, 'criu_restore_s': 0.0324, 'restore_total_s': 0.7265, 'verify_ok': True}
+{'mb': 2048, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 2048.3, 'gpu_save_s': 3.0572, 'dump_total_s': 3.2471, 'criu_dump_s': 0.0666, 'gpu_restore_s': 1.6006, 'criu_restore_s': 0.0365, 'restore_total_s': 1.6381, 'verify_ok': True}
+{'mb': 2048, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 2048.3, 'gpu_save_s': 3.0271, 'dump_total_s': 3.2205, 'criu_dump_s': 0.0752, 'gpu_restore_s': 1.4443, 'criu_restore_s': 0.033, 'restore_total_s': 1.4782, 'verify_ok': True}
+{'mb': 2048, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 2048.3, 'gpu_save_s': 3.0087, 'dump_total_s': 3.192, 'criu_dump_s': 0.0696, 'gpu_restore_s': 1.4439, 'criu_restore_s': 0.0403, 'restore_total_s': 1.4853, 'verify_ok': True}
+{'mb': 2048, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 2048.3, 'gpu_save_s': 2.9678, 'dump_total_s': 3.1119, 'criu_dump_s': 0.0567, 'gpu_restore_s': 1.4489, 'criu_restore_s': 0.0334, 'restore_total_s': 1.4833, 'verify_ok': True}
+{'mb': 2048, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme', 'drop_caches': False, 'snapshot_mb': 2048.3, 'gpu_save_s': 2.9827, 'dump_total_s': 3.172, 'criu_dump_s': 0.0526, 'gpu_restore_s': 1.4439, 'criu_restore_s': 0.0323, 'restore_total_s': 1.477, 'verify_ok': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e2_sizes_snap-nvme_full.csv
+=== E3 full 17:00:01
+{'rep': 0, 'mode': 'full', 'cold_start_s': 0.1637, 'restore_to_next_iter_s': 0.2591, 'snapshot_mb': 139.2}
+{'rep': 1, 'mode': 'full', 'cold_start_s': 0.144, 'restore_to_next_iter_s': 0.2587, 'snapshot_mb': 139.2}
+{'rep': 2, 'mode': 'full', 'cold_start_s': 0.1642, 'restore_to_next_iter_s': 0.2719, 'snapshot_mb': 139.2}
+{'rep': 3, 'mode': 'full', 'cold_start_s': 0.1643, 'restore_to_next_iter_s': 0.2641, 'snapshot_mb': 139.2}
+{'rep': 4, 'mode': 'full', 'cold_start_s': 0.1644, 'restore_to_next_iter_s': 0.2628, 'snapshot_mb': 139.2}
+wrote /home/vision/gpuckpt/results/jetson-42/e3_coldstart_full.csv
+=== E3 gpu-only 17:00:13
+{'rep': 0, 'mode': 'gpu-only', 'cold_start_s': 0.1433, 'restore_to_next_iter_s': 0.1926, 'snapshot_mb': 72.5}
+{'rep': 1, 'mode': 'gpu-only', 'cold_start_s': 0.1432, 'restore_to_next_iter_s': 0.1939, 'snapshot_mb': 72.5}
+{'rep': 2, 'mode': 'gpu-only', 'cold_start_s': 0.1646, 'restore_to_next_iter_s': 0.1927, 'snapshot_mb': 72.5}
+{'rep': 3, 'mode': 'gpu-only', 'cold_start_s': 0.1636, 'restore_to_next_iter_s': 0.2023, 'snapshot_mb': 72.5}
+{'rep': 4, 'mode': 'gpu-only', 'cold_start_s': 0.1634, 'restore_to_next_iter_s': 0.191, 'snapshot_mb': 72.5}
+wrote /home/vision/gpuckpt/results/jetson-42/e3_coldstart_gpu-only.csv
+=== E4 ram 17:00:24
+{'mb': 512, 'rep': 0, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.4201, 'dump_total_s': 0.5053, 'criu_dump_s': 0.0497, 'gpu_restore_s': 0.6315, 'criu_restore_s': 0.0619, 'restore_total_s': 0.6943, 'verify_ok': True}
+{'mb': 512, 'rep': 1, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.427, 'dump_total_s': 0.5716, 'criu_dump_s': 0.0698, 'gpu_restore_s': 0.6314, 'criu_restore_s': 0.0593, 'restore_total_s': 0.6917, 'verify_ok': True}
+{'mb': 512, 'rep': 2, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.4239, 'dump_total_s': 0.5268, 'criu_dump_s': 0.0606, 'gpu_restore_s': 0.6594, 'criu_restore_s': 0.0586, 'restore_total_s': 0.7189, 'verify_ok': True}
+{'mb': 512, 'rep': 3, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.43, 'dump_total_s': 0.5518, 'criu_dump_s': 0.0634, 'gpu_restore_s': 0.6321, 'criu_restore_s': 0.0592, 'restore_total_s': 0.6921, 'verify_ok': True}
+{'mb': 512, 'rep': 4, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.4253, 'dump_total_s': 0.547, 'criu_dump_s': 0.0547, 'gpu_restore_s': 0.6333, 'criu_restore_s': 0.0624, 'restore_total_s': 0.697, 'verify_ok': True}
+{'mb': 2048, 'rep': 0, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 1.4977, 'dump_total_s': 1.6924, 'criu_dump_s': 0.0645, 'gpu_restore_s': 1.966, 'criu_restore_s': 0.0598, 'restore_total_s': 2.0267, 'verify_ok': True}
+{'mb': 2048, 'rep': 1, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 1.3633, 'dump_total_s': 1.5334, 'criu_dump_s': 0.0708, 'gpu_restore_s': 1.9797, 'criu_restore_s': 0.0623, 'restore_total_s': 2.0432, 'verify_ok': True}
+{'mb': 2048, 'rep': 2, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 1.3695, 'dump_total_s': 1.5431, 'criu_dump_s': 0.06, 'gpu_restore_s': 1.9783, 'criu_restore_s': 0.0627, 'restore_total_s': 2.0423, 'verify_ok': True}
+{'mb': 2048, 'rep': 3, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 1.3873, 'dump_total_s': 1.5266, 'criu_dump_s': 0.0588, 'gpu_restore_s': 1.9998, 'criu_restore_s': 0.0555, 'restore_total_s': 2.0562, 'verify_ok': True}
+{'mb': 2048, 'rep': 4, 'mode': 'full', 'storage': '/dev/shm/snap-ram', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 1.373, 'dump_total_s': 1.5334, 'criu_dump_s': 0.0591, 'gpu_restore_s': 1.9898, 'criu_restore_s': 0.0629, 'restore_total_s': 2.0536, 'verify_ok': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e2_sizes_snap-ram_full.csv
+=== E4 nvme 17:01:49
+{'mb': 512, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.958, 'dump_total_s': 1.0816, 'criu_dump_s': 0.0674, 'gpu_restore_s': 0.7741, 'criu_restore_s': 0.0642, 'restore_total_s': 0.8399, 'verify_ok': True}
+{'mb': 512, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9722, 'dump_total_s': 1.1004, 'criu_dump_s': 0.0706, 'gpu_restore_s': 0.7827, 'criu_restore_s': 0.0624, 'restore_total_s': 0.8464, 'verify_ok': True}
+{'mb': 512, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9788, 'dump_total_s': 1.1151, 'criu_dump_s': 0.0652, 'gpu_restore_s': 0.7552, 'criu_restore_s': 0.0631, 'restore_total_s': 0.82, 'verify_ok': True}
+{'mb': 512, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9262, 'dump_total_s': 1.0705, 'criu_dump_s': 0.0762, 'gpu_restore_s': 0.7628, 'criu_restore_s': 0.062, 'restore_total_s': 0.826, 'verify_ok': True}
+{'mb': 512, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 512.3, 'gpu_save_s': 0.9207, 'dump_total_s': 1.0613, 'criu_dump_s': 0.0594, 'gpu_restore_s': 0.7454, 'criu_restore_s': 0.0612, 'restore_total_s': 0.8078, 'verify_ok': True}
+{'mb': 2048, 'rep': 0, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 3.0819, 'dump_total_s': 3.2489, 'criu_dump_s': 0.0613, 'gpu_restore_s': 2.5442, 'criu_restore_s': 0.0624, 'restore_total_s': 2.6078, 'verify_ok': True}
+{'mb': 2048, 'rep': 1, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 2.9834, 'dump_total_s': 3.1341, 'criu_dump_s': 0.0628, 'gpu_restore_s': 2.4985, 'criu_restore_s': 0.0724, 'restore_total_s': 2.5719, 'verify_ok': True}
+{'mb': 2048, 'rep': 2, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 2.937, 'dump_total_s': 3.1077, 'criu_dump_s': 0.0626, 'gpu_restore_s': 2.5281, 'criu_restore_s': 0.0662, 'restore_total_s': 2.5952, 'verify_ok': True}
+{'mb': 2048, 'rep': 3, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 2.9372, 'dump_total_s': 3.1001, 'criu_dump_s': 0.0581, 'gpu_restore_s': 2.667, 'criu_restore_s': 0.0641, 'restore_total_s': 2.7322, 'verify_ok': True}
+{'mb': 2048, 'rep': 4, 'mode': 'full', 'storage': '/home/vision/snap-nvme-e4', 'drop_caches': True, 'snapshot_mb': 2048.3, 'gpu_save_s': 3.0119, 'dump_total_s': 3.1735, 'criu_dump_s': 0.0618, 'gpu_restore_s': 2.6903, 'criu_restore_s': 0.0689, 'restore_total_s': 2.7606, 'verify_ok': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e2_sizes_snap-nvme-e4_full.csv
+=== E4 zstd 17:03:29
+started pid 14481 (proxy pid 14479, ready in 80 ms); output: /tmp/app-z.log
+snapshot,orig_mb,level,zst_mb,ratio,compress_s,decompress_s
+vision/snap-mlp,72.5,1,64.9,1.12,0.130,0.271
+vision/snap-mlp,72.5,3,64.8,1.12,0.194,0.289
+snap-nvme-e4/e2,2048.0,1,2048.0,1.00,3.649,3.670
+snap-nvme-e4/e2,2048.0,3,2048.0,1.00,3.891,3.810
+=== ALL-DONE 17:03:59

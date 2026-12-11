@@ -8,10 +8,13 @@
 //     (CUDA VMM API). On restore the same range is reserved at the same address,
 //     so pointers held by the app stay valid.
 //   * GPU code: the app's fatbinaries and kernel names are kept and reloaded.
+//   * cuBLAS handles: not saved; recreated on first use after a restore.
 //
 // Usage: gpu-proxy [--restore DIR] [--region-gb N]
 #define _GNU_SOURCE
+#include <cublas_v2.h>  // types only; the library is loaded when an app first uses it
 #include <cuda.h>
+#include <dlfcn.h>
 #include <errno.h>
 #include <poll.h>
 #include <signal.h>
@@ -257,6 +260,42 @@ static uint64_t load_func(uint64_t module, const char *name) {
     return nfuncs++;
 }
 
+// cuBLAS. Loaded on first use, so apps without it start exactly as before. The shim
+// numbers the handles; the real handle for a number is created the first time it is
+// used, which after a restore rebuilds it. A handle holds settings and a scratch
+// workspace, nothing the app's results depend on, so it is not part of the snapshot.
+static cublasStatus_t (*blas_create)(cublasHandle_t *);
+static cublasStatus_t (*blas_destroy)(cublasHandle_t);
+static cublasStatus_t (*blas_sgemm)(cublasHandle_t, cublasOperation_t, cublasOperation_t, int, int,
+                                    int, const float *, const float *, int, const float *, int,
+                                    const float *, float *, int);
+static cublasHandle_t *blas;  // indexed by the shim's handle number
+static size_t nblas;
+
+static cublasHandle_t blas_handle(uint64_t id) {
+    if (!blas_sgemm) {
+        double t0 = now_ms();
+        void *lib = dlopen("libcublas.so.12", RTLD_NOW);
+        if (!lib) { logf_("cannot load cuBLAS: %s", dlerror()); exit(1); }
+        *(void **)&blas_create = dlsym(lib, "cublasCreate_v2");
+        *(void **)&blas_destroy = dlsym(lib, "cublasDestroy_v2");
+        *(void **)&blas_sgemm = dlsym(lib, "cublasSgemm_v2");
+        if (!blas_create || !blas_destroy || !blas_sgemm) { logf_("cuBLAS symbols missing"); exit(1); }
+        logf_("cuBLAS loaded in %.1f ms", now_ms() - t0);
+    }
+    if (id >= nblas) {
+        size_t n = id + 8;
+        blas = realloc(blas, n * sizeof *blas);
+        memset(blas + nblas, 0, (n - nblas) * sizeof *blas);
+        nblas = n;
+    }
+    if (!blas[id]) {
+        cublasStatus_t s = blas_create(&blas[id]);  // uses the current (primary) context
+        if (s != CUBLAS_STATUS_SUCCESS) { logf_("cublasCreate failed (%d)", s); blas[id] = NULL; }
+    }
+    return blas[id];
+}
+
 // ---------------------------------------------------------------- snapshot
 #define SNAP_MAGIC 0x475055434b505431ull  // "GPUCKPT1"
 #define CHUNK (64u << 20)
@@ -416,10 +455,15 @@ static void do_checkpoint(void) {
     }
 }
 
-// Enter the paused state: app disconnected, nobody may reconnect until RESUME.
-static void enter_pause(void) {
-    if (client_fd >= 0) { close(client_fd); client_fd = -1; }
+// Enter the paused state: app disconnected, nobody may reconnect until RESUME. The listener
+// closes before the app is told to pause; otherwise the app could reconnect in between, and
+// that connection would break when the proxy exits after the checkpoint, killing the app.
+static void enter_pause(uint32_t op) {
     if (listen_fd >= 0) { close(listen_fd); listen_fd = -1; unlink(sock_path); }
+    gs_hdr p = {op, GS_PAUSE, 0};
+    write_all(client_fd, &p, sizeof p);
+    close(client_fd);
+    client_fd = -1;
     paused = 1;
     do_checkpoint();
 }
@@ -448,9 +492,7 @@ static int handle_client(void) {
 
     if (pause_pending && is_reply_op(h.op)) {
         // Do not run this call: tell the app to disconnect and resend it after restore.
-        gs_hdr p = {h.op, GS_PAUSE, 0};
-        write_all(client_fd, &p, sizeof p);
-        enter_pause();
+        enter_pause(h.op);
         return 0;
     }
 
@@ -541,6 +583,30 @@ static int handle_client(void) {
         r = cuMemGetInfo(&fr, &tot);
         uint64_t out[2] = {fr, tot};
         return reply(h.op, to_cuda_err(r), out, 16);
+    }
+    case OP_BLAS_CREATE:
+        if (!blas_handle(u[0])) deferred_err = 999;
+        return 0;
+    case OP_BLAS_DESTROY:
+        if (u[0] < nblas && blas[u[0]]) {
+            blas_destroy(blas[u[0]]);
+            blas[u[0]] = NULL;
+        }
+        return 0;
+    case OP_BLAS_SGEMM: {
+        // cuBLAS kernels go to the default stream, like the app's own launches, so order is kept.
+        gs_sgemm *g = (gs_sgemm *)req_buf;
+        if (!in_region(g->A, 1) || !in_region(g->B, 1) || !in_region(g->C, 1)) { deferred_err = 1; return 0; }
+        cublasHandle_t hd = blas_handle(g->handle);
+        if (!hd) { deferred_err = 999; return 0; }
+        cublasStatus_t s = blas_sgemm(hd, g->transa, g->transb, g->m, g->n, g->k, &g->alpha,
+                                      (const float *)g->A, g->lda, (const float *)g->B, g->ldb,
+                                      &g->beta, (float *)g->C, g->ldc);
+        if (s != CUBLAS_STATUS_SUCCESS) {
+            logf_("cublasSgemm failed (%d)", s);
+            deferred_err = 999;
+        }
+        return 0;
     }
     default:
         logf_("unknown op %u", h.op);

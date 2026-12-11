@@ -1,0 +1,6 @@
+mb,rep,mode,storage,drop_caches,snapshot_mb,gpu_save_s,dump_total_s,criu_dump_s,gpu_restore_s,criu_restore_s,restore_total_s,verify_ok
+3072,0,full,/home/vision/snap-nvme,False,3072.3,5.3659,5.6499,0.0618,4.4098,0.0573,4.4704,True
+3072,1,full,/home/vision/snap-nvme,False,3072.3,4.7711,5.0135,0.0733,2.7156,0.0357,2.7522,True
+3072,2,full,/home/vision/snap-nvme,False,3072.3,4.8287,5.0703,0.0812,2.5615,0.0337,2.5961,True
+3072,3,full,/home/vision/snap-nvme,False,3072.3,4.9606,5.1678,0.0777,2.7696,0.035,2.8055,True
+3072,4,full,/home/vision/snap-nvme,False,3072.3,5.4219,5.644,0.0835,2.616,0.0341,2.6511,True

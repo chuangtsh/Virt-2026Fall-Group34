@@ -1,0 +1,6 @@
+rep,mode,cold_start_s,restore_to_next_iter_s,snapshot_mb
+0,full,0.1637,0.2591,139.2
+1,full,0.144,0.2587,139.2
+2,full,0.1642,0.2719,139.2
+3,full,0.1643,0.2641,139.2
+4,full,0.1644,0.2628,139.2

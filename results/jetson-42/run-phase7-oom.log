@@ -1,0 +1,30 @@
+== start Fri Dec 11 08:52:40 PM CST 2026
+darknet imports 15 CUDA/cuBLAS functions; missing in the shim: curandCreateGenerator curandGenerateUniform curandSetPseudoRandomGeneratorSeed
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'native', 'rep': 0, 'ms_per_image': 20.38, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'native', 'rep': 1, 'ms_per_image': 19.77, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'native', 'rep': 2, 'ms_per_image': 19.89, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'native', 'rep': 3, 'ms_per_image': 19.72, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'native', 'rep': 4, 'ms_per_image': 19.7, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'shim', 'rep': 0, 'ms_per_image': 21.67, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'shim', 'rep': 1, 'ms_per_image': 22.26, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'shim', 'rep': 2, 'ms_per_image': 21.46, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'shim', 'rep': 3, 'ms_per_image': 21.59, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'shim', 'rep': 4, 'ms_per_image': 21.93, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'restore', 'rep': 0, 'ms_per_image': '', 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': 206.7, 'snapshot_mb': 473.2, 'dump_s': 0.83, 'restore_s': 0.364}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'restore', 'rep': 1, 'ms_per_image': '', 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': 206.7, 'snapshot_mb': 473.2, 'dump_s': 0.83, 'restore_s': 0.432}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'restore', 'rep': 2, 'ms_per_image': '', 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': 206.7, 'snapshot_mb': 473.2, 'dump_s': 0.83, 'restore_s': 0.375}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'restore', 'rep': 3, 'ms_per_image': '', 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': 206.7, 'snapshot_mb': 473.2, 'dump_s': 0.83, 'restore_s': 0.374}
+{'model': 'yolov3-tiny', 'images': 200, 'kind': 'restore', 'rep': 4, 'ms_per_image': '', 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '', 'gpu_mb': 206.7, 'snapshot_mb': 473.2, 'dump_s': 0.83, 'restore_s': 0.377}
+wrote /home/vision/gpuckpt/results/jetson-42/e10_yolo_yolov3-tiny.csv
+darknet imports 15 CUDA/cuBLAS functions; missing in the shim: curandCreateGenerator curandGenerateUniform curandSetPseudoRandomGeneratorSeed
+Traceback (most recent call last):
+  File "/home/vision/gpuckpt/scripts/bench.py", line 608, in <module>
+    cmds[sys.argv[1]]()
+  File "/home/vision/gpuckpt/scripts/bench.py", line 533, in yolo
+    add("native", rep, ms_per_image(open(log).read()), files)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 519, in add
+    with open(out) as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/vision/snap-e10/e10/res/coco_results.json'
+!! yolov3 failed
+(no leftover processes)
+== done Fri Dec 11 08:54:07 PM CST 2026

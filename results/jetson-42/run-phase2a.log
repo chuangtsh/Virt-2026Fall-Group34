@@ -1,0 +1,26 @@
+make: Nothing to be done for 'all'.
+=== E1 gpu-only Fri Dec 11 04:43:04 PM CST 2026
+{'rep': 0, 'mode': 'gpu-only', 'paused_after_iter': '80', 'identical': True}
+{'rep': 1, 'mode': 'gpu-only', 'paused_after_iter': '180', 'identical': True}
+{'rep': 2, 'mode': 'gpu-only', 'paused_after_iter': '260', 'identical': True}
+{'rep': 3, 'mode': 'gpu-only', 'paused_after_iter': '360', 'identical': True}
+{'rep': 4, 'mode': 'gpu-only', 'paused_after_iter': '460', 'identical': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e1_correctness_gpu-only.csv
+=== E6 overhead Fri Dec 11 04:43:24 PM CST 2026
+{'hidden': 256, 'rep': 0, 'native_s': 0.32, 'shim_s': 0.277, 'overhead_pct': -13.4}
+{'hidden': 256, 'rep': 1, 'native_s': 0.275, 'shim_s': 0.272, 'overhead_pct': -1.1}
+{'hidden': 256, 'rep': 2, 'native_s': 0.268, 'shim_s': 0.274, 'overhead_pct': 2.2}
+{'hidden': 256, 'rep': 3, 'native_s': 0.268, 'shim_s': 0.275, 'overhead_pct': 2.6}
+{'hidden': 256, 'rep': 4, 'native_s': 0.267, 'shim_s': 0.273, 'overhead_pct': 2.2}
+{'hidden': 1024, 'rep': 0, 'native_s': 0.999, 'shim_s': 1.001, 'overhead_pct': 0.2}
+{'hidden': 1024, 'rep': 1, 'native_s': 1.003, 'shim_s': 0.999, 'overhead_pct': -0.4}
+{'hidden': 1024, 'rep': 2, 'native_s': 1.0, 'shim_s': 1.0, 'overhead_pct': 0.0}
+{'hidden': 1024, 'rep': 3, 'native_s': 0.999, 'shim_s': 0.988, 'overhead_pct': -1.1}
+{'hidden': 1024, 'rep': 4, 'native_s': 1.003, 'shim_s': 0.997, 'overhead_pct': -0.6}
+{'hidden': 2048, 'rep': 0, 'native_s': 2.0, 'shim_s': 2.024, 'overhead_pct': 1.2}
+{'hidden': 2048, 'rep': 1, 'native_s': 2.007, 'shim_s': 2.014, 'overhead_pct': 0.3}
+{'hidden': 2048, 'rep': 2, 'native_s': 2.012, 'shim_s': 2.019, 'overhead_pct': 0.3}
+{'hidden': 2048, 'rep': 3, 'native_s': 2.005, 'shim_s': 2.019, 'overhead_pct': 0.7}
+{'hidden': 2048, 'rep': 4, 'native_s': 2.007, 'shim_s': 2.018, 'overhead_pct': 0.5}
+wrote /home/vision/gpuckpt/results/jetson-42/e6_overhead.csv
+=== ALL-DONE Fri Dec 11 04:44:02 PM CST 2026

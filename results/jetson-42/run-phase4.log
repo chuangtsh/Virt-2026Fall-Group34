@@ -1,0 +1,7 @@
+=== E5 wifi 2048 (after power cut) 18:53:09
+{'size': '2048', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.2966, 'transfer_s': 153.5645, 'restore_s': 2.6585, 'downtime_s': 159.5195, 'carry_s': 0.0, 'ssh_s': 0.779, 'gpu_save_s': 3.0321, 'criu_dump_s': 0.1046, 'gpu_restore_s': 1.6901, 'criu_restore_s': 0.07, 'verify_ok': True}
+{'size': '2048', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.6579, 'transfer_s': 186.9787, 'restore_s': 1.9292, 'downtime_s': 192.5658, 'carry_s': 0.0, 'ssh_s': 0.779, 'gpu_save_s': 2.9792, 'criu_dump_s': 0.0649, 'gpu_restore_s': 1.4089, 'criu_restore_s': 0.0871, 'verify_ok': True}
+{'size': '2048', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.6016, 'transfer_s': 282.9317, 'restore_s': 2.1778, 'downtime_s': 288.7111, 'carry_s': 0.0, 'ssh_s': 0.779, 'gpu_save_s': 2.9827, 'criu_dump_s': 0.0667, 'gpu_restore_s': 1.408, 'criu_restore_s': 0.0412, 'verify_ok': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e5_migration_rsync_wifi-2048b.csv
+(no leftover processes on jetson-43)
+=== ALL-DONE 19:06:17

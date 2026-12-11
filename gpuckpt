@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """gpuckpt: run, checkpoint and restore a CUDA app through libgpushim + gpu-proxy.
 
-  gpuckpt run   [--log FILE] -- CMD ARGS...   start gpu-proxy and CMD (with the shim)
+  gpuckpt run   [--log FILE] [--sysroot DIR] -- CMD ARGS...
+                                             start gpu-proxy and CMD (with the shim)
   gpuckpt dump  DIR [--gpu-only] [--leave-running]
                                              checkpoint the running app into DIR
   gpuckpt restore DIR [--gpu-only]           restore from DIR (same or another machine)
@@ -10,15 +11,21 @@
 dump/restore normally save the GPU side (gpu-proxy) and the CPU side (CRIU).
 --gpu-only skips CRIU: the app stays alive, paused, while the proxy is replaced;
 useful where CRIU is unavailable, and to time the GPU half on its own.
-CRIU needs root: set SUDO_PASS or run as root.
+CRIU needs root: set SUDO_PASS or run as root. CRIU=/path/to/criu picks the
+CRIU binary (default: criu on PATH), e.g. a newer build in /opt/criu/sbin.
+GPUCKPT_BUILD=DIR picks the gpu-proxy and libgpushim.so to use (default: build/ next to this
+script), e.g. a newer build, so snapshots made with the old one stay restorable.
+--sysroot DIR starts CMD with the loader and C library in DIR (scripts/make-sysroot.sh), so a
+snapshot can be restored on a board whose glibc differs: CRIU checks every mapped file.
 """
-import json, os, shutil, signal, socket, subprocess, sys, time
+import glob, json, os, shutil, signal, socket, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(ROOT, "build")
+BUILD = os.environ.get("GPUCKPT_BUILD", os.path.join(ROOT, "build"))
 SOCK = os.environ.get("GPUSHIM_SOCK", "/tmp/gpushim.sock")
 CTRL = os.environ.get("GPUSHIM_CTRL", "/tmp/gpushim.ctrl")
 STATE = "/tmp/gpuckpt.state.json"
+CRIU = os.environ.get("CRIU", "criu")
 
 
 def now():
@@ -75,6 +82,14 @@ def wait_for(path, timeout=30):
         time.sleep(0.002)
 
 
+def child_env(**extra):
+    # CRIU saves the app's whole memory, environment included: keep the sudo
+    # password out of it (and out of the proxy).
+    env = {k: v for k, v in os.environ.items() if k != "SUDO_PASS"}
+    env.update(extra)
+    return env
+
+
 def start_proxy(extra, log):
     for p in (SOCK, CTRL):
         if os.path.exists(p):
@@ -82,22 +97,29 @@ def start_proxy(extra, log):
     t0 = now()
     proc = subprocess.Popen([os.path.join(BUILD, "gpu-proxy")] + extra, stdout=log,
                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                            start_new_session=True)
+                            env=child_env(), start_new_session=True)
     wait_for(CTRL, 60)
     return proc.pid, now() - t0
 
 
 def cmd_run(argv):
-    log_path = "/tmp/gpuckpt-app.log"
-    if argv and argv[0] == "--log":
-        log_path, argv = os.path.abspath(argv[1]), argv[2:]
+    log_path, sysroot = "/tmp/gpuckpt-app.log", None
+    while argv and argv[0] in ("--log", "--sysroot"):
+        if argv[0] == "--log":
+            log_path = os.path.abspath(argv[1])
+        else:
+            sysroot = os.path.abspath(argv[1])
+        argv = argv[2:]
     if argv and argv[0] == "--":
         argv = argv[1:]
     if not argv:
         sys.exit(__doc__)
+    if sysroot:
+        loader = glob.glob(os.path.join(sysroot, "ld-linux*"))[0]
+        argv = [loader, "--library-path", sysroot] + argv
     proxy_log = open("/tmp/gpuckpt-proxy.log", "a")
     proxy_pid, t_proxy = start_proxy([], proxy_log)
-    env = dict(os.environ, LD_PRELOAD=os.path.join(BUILD, "libgpushim.so"))
+    env = child_env(LD_PRELOAD=os.path.join(BUILD, "libgpushim.so"))
     # glibc >= 2.35 registers an rseq area per thread; CRIU < 3.17 cannot
     # restore it (restored process segfaults). Turning it off costs nothing here.
     env["GLIBC_TUNABLES"] = "glibc.pthread.rseq=0"
@@ -133,7 +155,7 @@ def cmd_dump(argv):
 
     if not gpu_only:
         t1 = now()
-        args = ["criu", "dump", "-t", str(st["app_pid"]), "-D", os.path.join(d, "criu"),
+        args = [CRIU, "dump", "-t", str(st["app_pid"]), "-D", os.path.join(d, "criu"),
                 "-o", "dump.log", "-v4"]
         os.makedirs(os.path.join(d, "criu"))
         if leave:
@@ -142,6 +164,9 @@ def cmd_dump(argv):
         if r.returncode != 0:
             sys.exit("gpuckpt: criu dump failed; see %s/criu/dump.log\n%s" % (d, r.stderr))
         timing["criu_dump_s"] = now() - t1
+        # CRIU writes as root (its log is 0600); hand the files back so the snapshot can be
+        # copied to another board without root
+        sudo(["chown", "-R", "%d:%d" % (os.getuid(), os.getgid()), os.path.join(d, "criu")])
         shutil.copy(st["log"], os.path.join(d, "app.log"))  # CRIU needs the log file on restore
         if leave:
             ctrl("RESUME")
@@ -173,7 +198,7 @@ def cmd_restore(argv):
     if not gpu_only:
         shutil.copy(os.path.join(d, "app.log"), meta["log"])
         t1 = now()
-        r = sudo(["criu", "restore", "-D", os.path.join(d, "criu"), "-o", "restore.log", "-v4",
+        r = sudo([CRIU, "restore", "-D", os.path.join(d, "criu"), "-o", "restore.log", "-v4",
                   "--restore-detached"])
         if r.returncode != 0:
             sys.exit("gpuckpt: criu restore failed; see %s/criu/restore.log\n%s" % (d, r.stderr))

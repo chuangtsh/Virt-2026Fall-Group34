@@ -1,0 +1,29 @@
+== start Fri Dec 11 11:56:13 PM CST 2026
+{'mb': 64, 'rep': 0, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.7388, 'criu_restore_s': 0.3752, 'restore_toggle_s': 0.0, 'dump_total_s': 0.7388, 'restore_total_s': 0.3752, 'image_mb': 481.2, 'verify_ok': True}
+{'mb': 64, 'rep': 1, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.7602, 'criu_restore_s': 0.4035, 'restore_toggle_s': 0.0, 'dump_total_s': 0.7602, 'restore_total_s': 0.4035, 'image_mb': 481.2, 'verify_ok': True}
+{'mb': 64, 'rep': 2, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.6883, 'criu_restore_s': 0.4083, 'restore_toggle_s': 0.0, 'dump_total_s': 0.6883, 'restore_total_s': 0.4083, 'image_mb': 481.2, 'verify_ok': True}
+{'mb': 64, 'rep': 3, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.7018, 'criu_restore_s': 0.3732, 'restore_toggle_s': 0.0, 'dump_total_s': 0.7018, 'restore_total_s': 0.3732, 'image_mb': 481.2, 'verify_ok': True}
+{'mb': 64, 'rep': 4, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.7187, 'criu_restore_s': 0.396, 'restore_toggle_s': 0.0, 'dump_total_s': 0.7188, 'restore_total_s': 0.396, 'image_mb': 481.2, 'verify_ok': True}
+{'mb': 256, 'rep': 0, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.9295, 'criu_restore_s': 0.4805, 'restore_toggle_s': 0.0, 'dump_total_s': 0.9295, 'restore_total_s': 0.4805, 'image_mb': 673.2, 'verify_ok': True}
+{'mb': 256, 'rep': 1, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.9766, 'criu_restore_s': 0.4673, 'restore_toggle_s': 0.0, 'dump_total_s': 0.9766, 'restore_total_s': 0.4673, 'image_mb': 673.2, 'verify_ok': True}
+{'mb': 256, 'rep': 2, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.9303, 'criu_restore_s': 0.456, 'restore_toggle_s': 0.0, 'dump_total_s': 0.9303, 'restore_total_s': 0.456, 'image_mb': 673.2, 'verify_ok': True}
+{'mb': 256, 'rep': 3, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 0.9528, 'criu_restore_s': 0.4827, 'restore_toggle_s': 0.0, 'dump_total_s': 0.9528, 'restore_total_s': 0.4827, 'image_mb': 673.2, 'verify_ok': True}
+{'mb': 256, 'rep': 4, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.0356, 'criu_restore_s': 0.5077, 'restore_toggle_s': 0.0, 'dump_total_s': 1.0356, 'restore_total_s': 0.5077, 'image_mb': 673.2, 'verify_ok': True}
+{'mb': 512, 'rep': 0, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.2498, 'criu_restore_s': 0.65, 'restore_toggle_s': 0.0, 'dump_total_s': 1.2498, 'restore_total_s': 0.65, 'image_mb': 929.2, 'verify_ok': True}
+{'mb': 512, 'rep': 1, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.2432, 'criu_restore_s': 0.6147, 'restore_toggle_s': 0.0, 'dump_total_s': 1.2432, 'restore_total_s': 0.6147, 'image_mb': 929.2, 'verify_ok': True}
+{'mb': 512, 'rep': 2, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.2624, 'criu_restore_s': 0.5939, 'restore_toggle_s': 0.0, 'dump_total_s': 1.2624, 'restore_total_s': 0.5939, 'image_mb': 929.2, 'verify_ok': True}
+{'mb': 512, 'rep': 3, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.2871, 'criu_restore_s': 0.5824, 'restore_toggle_s': 0.0, 'dump_total_s': 1.2871, 'restore_total_s': 0.5824, 'image_mb': 929.2, 'verify_ok': True}
+{'mb': 512, 'rep': 4, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.3714, 'criu_restore_s': 0.6589, 'restore_toggle_s': 0.0, 'dump_total_s': 1.3714, 'restore_total_s': 0.6589, 'image_mb': 929.2, 'verify_ok': True}
+{'mb': 1024, 'rep': 0, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.972, 'criu_restore_s': 0.8979, 'restore_toggle_s': 0.0, 'dump_total_s': 1.972, 'restore_total_s': 0.8979, 'image_mb': 1441.3, 'verify_ok': True}
+{'mb': 1024, 'rep': 1, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.9093, 'criu_restore_s': 0.8683, 'restore_toggle_s': 0.0, 'dump_total_s': 1.9093, 'restore_total_s': 0.8683, 'image_mb': 1441.3, 'verify_ok': True}
+{'mb': 1024, 'rep': 2, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.8177, 'criu_restore_s': 0.8121, 'restore_toggle_s': 0.0, 'dump_total_s': 1.8177, 'restore_total_s': 0.8121, 'image_mb': 1441.3, 'verify_ok': True}
+{'mb': 1024, 'rep': 3, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.7941, 'criu_restore_s': 0.8192, 'restore_toggle_s': 0.0, 'dump_total_s': 1.7941, 'restore_total_s': 0.8192, 'image_mb': 1441.3, 'verify_ok': True}
+{'mb': 1024, 'rep': 4, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 1.8259, 'criu_restore_s': 0.803, 'restore_toggle_s': 0.0, 'dump_total_s': 1.8259, 'restore_total_s': 0.803, 'image_mb': 1441.3, 'verify_ok': True}
+{'mb': 2048, 'rep': 0, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 2.9876, 'criu_restore_s': 1.301, 'restore_toggle_s': 0.0, 'dump_total_s': 2.9876, 'restore_total_s': 1.301, 'image_mb': 2465.5, 'verify_ok': True}
+{'mb': 2048, 'rep': 1, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 2.9841, 'criu_restore_s': 1.2578, 'restore_toggle_s': 0.0, 'dump_total_s': 2.9841, 'restore_total_s': 1.2578, 'image_mb': 2465.5, 'verify_ok': True}
+{'mb': 2048, 'rep': 2, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 2.966, 'criu_restore_s': 1.2199, 'restore_toggle_s': 0.0, 'dump_total_s': 2.966, 'restore_total_s': 1.2199, 'image_mb': 2465.5, 'verify_ok': True}
+{'mb': 2048, 'rep': 3, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 2.902, 'criu_restore_s': 1.2516, 'restore_toggle_s': 0.0, 'dump_total_s': 2.902, 'restore_total_s': 1.2516, 'image_mb': 2465.5, 'verify_ok': True}
+{'mb': 2048, 'rep': 4, 'mode': 'plugin', 'ckpt_toggle_s': 0.0, 'criu_dump_s': 2.8586, 'criu_restore_s': 1.2819, 'restore_toggle_s': 0.0, 'dump_total_s': 2.8586, 'restore_total_s': 1.2819, 'image_mb': 2465.5, 'verify_ok': True}
+wrote /home/justinshih/gpuckpt-e7/results/yoshi/e7_baseline_plugin.csv
+(nothing left)
+== done Sat Dec 12 12:01:15 AM CST 2026

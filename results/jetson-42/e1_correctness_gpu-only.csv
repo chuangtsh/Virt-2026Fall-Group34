@@ -1,0 +1,6 @@
+rep,mode,paused_after_iter,identical
+0,gpu-only,80,True
+1,gpu-only,180,True
+2,gpu-only,260,True
+3,gpu-only,360,True
+4,gpu-only,460,True

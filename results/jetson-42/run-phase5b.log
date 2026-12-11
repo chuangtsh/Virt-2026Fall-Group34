@@ -1,0 +1,44 @@
+=== E6b latency 19:46:03
+{'case': 'launch', 'rep': 0, 'native_us': 7.229, 'shim_us': 9.959, 'ratio': 1.38}
+{'case': 'launch_sync', 'rep': 0, 'native_us': 18.129, 'shim_us': 50.767, 'ratio': 2.8}
+{'case': 'sync', 'rep': 0, 'native_us': 0.952, 'shim_us': 17.116, 'ratio': 17.98}
+{'case': 'd2h_4B', 'rep': 0, 'native_us': 16.92, 'shim_us': 43.365, 'ratio': 2.56}
+{'case': 'h2d_4B', 'rep': 0, 'native_us': 15.651, 'shim_us': 19.407, 'ratio': 1.24}
+{'case': 'malloc_free', 'rep': 0, 'native_us': 5.052, 'shim_us': 18.541, 'ratio': 3.67}
+{'case': 'h2d_64MB', 'rep': 0, 'native_us': 10878.299, 'shim_us': 28500.556, 'ratio': 2.62}
+{'case': 'd2h_64MB', 'rep': 0, 'native_us': 11447.443, 'shim_us': 37406.21, 'ratio': 3.27}
+{'case': 'launch', 'rep': 1, 'native_us': 7.222, 'shim_us': 8.653, 'ratio': 1.2}
+{'case': 'launch_sync', 'rep': 1, 'native_us': 17.877, 'shim_us': 50.415, 'ratio': 2.82}
+{'case': 'sync', 'rep': 1, 'native_us': 0.922, 'shim_us': 17.263, 'ratio': 18.72}
+{'case': 'd2h_4B', 'rep': 1, 'native_us': 16.84, 'shim_us': 44.671, 'ratio': 2.65}
+{'case': 'h2d_4B', 'rep': 1, 'native_us': 15.555, 'shim_us': 19.528, 'ratio': 1.26}
+{'case': 'malloc_free', 'rep': 1, 'native_us': 5.112, 'shim_us': 17.215, 'ratio': 3.37}
+{'case': 'h2d_64MB', 'rep': 1, 'native_us': 10884.495, 'shim_us': 28054.916, 'ratio': 2.58}
+{'case': 'd2h_64MB', 'rep': 1, 'native_us': 10371.848, 'shim_us': 36976.542, 'ratio': 3.57}
+{'case': 'launch', 'rep': 2, 'native_us': 7.203, 'shim_us': 7.568, 'ratio': 1.05}
+{'case': 'launch_sync', 'rep': 2, 'native_us': 18.086, 'shim_us': 40.472, 'ratio': 2.24}
+{'case': 'sync', 'rep': 2, 'native_us': 0.919, 'shim_us': 14.269, 'ratio': 15.53}
+{'case': 'd2h_4B', 'rep': 2, 'native_us': 16.927, 'shim_us': 39.015, 'ratio': 2.3}
+{'case': 'h2d_4B', 'rep': 2, 'native_us': 16.158, 'shim_us': 19.409, 'ratio': 1.2}
+{'case': 'malloc_free', 'rep': 2, 'native_us': 4.99, 'shim_us': 18.181, 'ratio': 3.64}
+{'case': 'h2d_64MB', 'rep': 2, 'native_us': 10847.41, 'shim_us': 27611.753, 'ratio': 2.55}
+{'case': 'd2h_64MB', 'rep': 2, 'native_us': 10184.554, 'shim_us': 36896.245, 'ratio': 3.62}
+{'case': 'launch', 'rep': 3, 'native_us': 7.204, 'shim_us': 9.565, 'ratio': 1.33}
+{'case': 'launch_sync', 'rep': 3, 'native_us': 18.315, 'shim_us': 43.516, 'ratio': 2.38}
+{'case': 'sync', 'rep': 3, 'native_us': 0.923, 'shim_us': 14.804, 'ratio': 16.04}
+{'case': 'd2h_4B', 'rep': 3, 'native_us': 17.026, 'shim_us': 40.231, 'ratio': 2.36}
+{'case': 'h2d_4B', 'rep': 3, 'native_us': 16.608, 'shim_us': 19.13, 'ratio': 1.15}
+{'case': 'malloc_free', 'rep': 3, 'native_us': 4.993, 'shim_us': 18.211, 'ratio': 3.65}
+{'case': 'h2d_64MB', 'rep': 3, 'native_us': 10741.559, 'shim_us': 27864.281, 'ratio': 2.59}
+{'case': 'd2h_64MB', 'rep': 3, 'native_us': 10451.783, 'shim_us': 37568.638, 'ratio': 3.59}
+{'case': 'launch', 'rep': 4, 'native_us': 6.976, 'shim_us': 8.332, 'ratio': 1.19}
+{'case': 'launch_sync', 'rep': 4, 'native_us': 18.106, 'shim_us': 48.838, 'ratio': 2.7}
+{'case': 'sync', 'rep': 4, 'native_us': 0.923, 'shim_us': 16.983, 'ratio': 18.4}
+{'case': 'd2h_4B', 'rep': 4, 'native_us': 16.954, 'shim_us': 43.974, 'ratio': 2.59}
+{'case': 'h2d_4B', 'rep': 4, 'native_us': 15.687, 'shim_us': 19.574, 'ratio': 1.25}
+{'case': 'malloc_free', 'rep': 4, 'native_us': 5.141, 'shim_us': 16.264, 'ratio': 3.16}
+{'case': 'h2d_64MB', 'rep': 4, 'native_us': 10793.508, 'shim_us': 28055.693, 'ratio': 2.6}
+{'case': 'd2h_64MB', 'rep': 4, 'native_us': 10202.712, 'shim_us': 36857.88, 'ratio': 3.61}
+wrote /home/vision/gpuckpt/results/jetson-42/e6b_latency.csv
+(no leftover processes)
+=== ALL-DONE 19:46:11
