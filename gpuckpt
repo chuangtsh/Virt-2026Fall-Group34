@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""gpuckpt: run, checkpoint and restore a CUDA app through libgpushim + gpu-proxy.
+
+  gpuckpt run   [--log FILE] -- CMD ARGS...   start gpu-proxy and CMD (with the shim)
+  gpuckpt dump  DIR [--gpu-only] [--leave-running]
+                                             checkpoint the running app into DIR
+  gpuckpt restore DIR [--gpu-only]           restore from DIR (same or another machine)
+  gpuckpt status
+
+dump/restore normally save the GPU side (gpu-proxy) and the CPU side (CRIU).
+--gpu-only skips CRIU: the app stays alive, paused, while the proxy is replaced;
+useful where CRIU is unavailable, and to time the GPU half on its own.
+CRIU needs root: set SUDO_PASS or run as root.
+"""
+import json, os, shutil, signal, socket, subprocess, sys, time
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BUILD = os.path.join(ROOT, "build")
+SOCK = os.environ.get("GPUSHIM_SOCK", "/tmp/gpushim.sock")
+CTRL = os.environ.get("GPUSHIM_CTRL", "/tmp/gpushim.ctrl")
+STATE = "/tmp/gpuckpt.state.json"
+
+
+def now():
+    return time.monotonic()
+
+
+def load_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        sys.exit("gpuckpt: nothing running (no %s)" % STATE)
+
+
+def save_state(st):
+    with open(STATE, "w") as f:
+        json.dump(st, f, indent=1)
+
+
+def ctrl(cmd, timeout=600):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    s.connect(CTRL)
+    s.sendall((cmd + "\n").encode())
+    out = b""
+    while True:
+        chunk = s.recv(4096)
+        if not chunk:
+            break
+        out += chunk
+    s.close()
+    return out.decode().strip()
+
+
+def parse_kv(reply):
+    return {k: float(v) for k, v in (p.split("=") for p in reply.split()[1:] if "=" in p)}
+
+
+def sudo(args):
+    if os.geteuid() == 0:
+        return subprocess.run(args, capture_output=True, text=True)
+    pw = os.environ.get("SUDO_PASS")
+    if pw is None:
+        sys.exit("gpuckpt: CRIU needs root; set SUDO_PASS or run as root")
+    return subprocess.run(["sudo", "-S", "-p", ""] + args, input=pw + "\n",
+                          capture_output=True, text=True)
+
+
+def wait_for(path, timeout=30):
+    end = now() + timeout
+    while not os.path.exists(path):
+        if now() > end:
+            sys.exit("gpuckpt: timed out waiting for %s" % path)
+        time.sleep(0.002)
+
+
+def start_proxy(extra, log):
+    for p in (SOCK, CTRL):
+        if os.path.exists(p):
+            os.unlink(p)
+    t0 = now()
+    proc = subprocess.Popen([os.path.join(BUILD, "gpu-proxy")] + extra, stdout=log,
+                            stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                            start_new_session=True)
+    wait_for(CTRL, 60)
+    return proc.pid, now() - t0
+
+
+def cmd_run(argv):
+    log_path = "/tmp/gpuckpt-app.log"
+    if argv and argv[0] == "--log":
+        log_path, argv = os.path.abspath(argv[1]), argv[2:]
+    if argv and argv[0] == "--":
+        argv = argv[1:]
+    if not argv:
+        sys.exit(__doc__)
+    proxy_log = open("/tmp/gpuckpt-proxy.log", "a")
+    proxy_pid, t_proxy = start_proxy([], proxy_log)
+    env = dict(os.environ, LD_PRELOAD=os.path.join(BUILD, "libgpushim.so"))
+    # glibc >= 2.35 registers an rseq area per thread; CRIU < 3.17 cannot
+    # restore it (restored process segfaults). Turning it off costs nothing here.
+    env["GLIBC_TUNABLES"] = "glibc.pthread.rseq=0"
+    # The app gets its own session and a plain file for output, so CRIU can
+    # checkpoint it without a terminal.
+    app = subprocess.Popen(argv, stdout=open(log_path, "w"), stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, env=env, start_new_session=True)
+    save_state({"app_pid": app.pid, "proxy_pid": proxy_pid, "log": log_path, "cmd": argv})
+    print("started pid %d (proxy pid %d, ready in %.0f ms); output: %s"
+          % (app.pid, proxy_pid, t_proxy * 1e3, log_path))
+
+
+def cmd_dump(argv):
+    if not argv:
+        sys.exit(__doc__)
+    d = os.path.abspath(argv[0])
+    gpu_only = "--gpu-only" in argv
+    leave = "--leave-running" in argv
+    st = load_state()
+    if os.path.exists(d):
+        shutil.rmtree(d)
+    os.makedirs(d)
+    timing = {"mode": "gpu-only" if gpu_only else "full"}
+
+    t0 = now()
+    # exit=1: the proxy quits after saving (the app will be killed by CRIU, or
+    # reconnect to a new proxy in --gpu-only mode). With --leave-running it stays.
+    reply = ctrl("CKPT %s %d" % (d, 0 if leave else 1))
+    if not reply.startswith("OK"):
+        sys.exit("gpuckpt: proxy refused: " + reply)
+    timing["gpu_pause_and_save_s"] = now() - t0
+    timing.update({"proxy_" + k: v for k, v in parse_kv(reply).items()})
+
+    if not gpu_only:
+        t1 = now()
+        args = ["criu", "dump", "-t", str(st["app_pid"]), "-D", os.path.join(d, "criu"),
+                "-o", "dump.log", "-v4"]
+        os.makedirs(os.path.join(d, "criu"))
+        if leave:
+            args.append("--leave-running")
+        r = sudo(args)
+        if r.returncode != 0:
+            sys.exit("gpuckpt: criu dump failed; see %s/criu/dump.log\n%s" % (d, r.stderr))
+        timing["criu_dump_s"] = now() - t1
+        shutil.copy(st["log"], os.path.join(d, "app.log"))  # CRIU needs the log file on restore
+        if leave:
+            ctrl("RESUME")
+
+    timing["total_s"] = now() - t0
+    timing["snapshot_bytes"] = sum(os.path.getsize(os.path.join(r, f))
+                                   for r, _, fs in os.walk(d) for f in fs)
+    st["last_dump"] = d
+    save_state(st)
+    with open(os.path.join(d, "timing-dump.json"), "w") as f:
+        json.dump(timing, f, indent=1)
+    with open(os.path.join(d, "meta.json"), "w") as f:
+        json.dump({"log": st["log"], "cmd": st["cmd"], "app_pid": st["app_pid"]}, f)
+    print(json.dumps(timing, indent=1))
+
+
+def cmd_restore(argv):
+    if not argv:
+        sys.exit(__doc__)
+    d = os.path.abspath(argv[0])
+    gpu_only = "--gpu-only" in argv
+    with open(os.path.join(d, "meta.json")) as f:
+        meta = json.load(f)
+    timing = {"mode": "gpu-only" if gpu_only else "full"}
+    t0 = now()
+    proxy_log = open(os.path.join(d, "proxy-restore.log"), "w")
+    proxy_pid, t_proxy = start_proxy(["--restore", d], proxy_log)
+    timing["gpu_restore_s"] = t_proxy
+    if not gpu_only:
+        shutil.copy(os.path.join(d, "app.log"), meta["log"])
+        t1 = now()
+        r = sudo(["criu", "restore", "-D", os.path.join(d, "criu"), "-o", "restore.log", "-v4",
+                  "--restore-detached"])
+        if r.returncode != 0:
+            sys.exit("gpuckpt: criu restore failed; see %s/criu/restore.log\n%s" % (d, r.stderr))
+        timing["criu_restore_s"] = now() - t1
+    timing["total_s"] = now() - t0
+    save_state({"app_pid": meta["app_pid"], "proxy_pid": proxy_pid, "log": meta["log"],
+                "cmd": meta["cmd"]})
+    with open(os.path.join(d, "timing-restore.json"), "w") as f:
+        json.dump(timing, f, indent=1)
+    print(json.dumps(timing, indent=1))
+
+
+def cmd_status(_):
+    st = load_state()
+    alive = os.path.exists("/proc/%d" % st["app_pid"])
+    print("app pid %d %s; log %s" % (st["app_pid"], "running" if alive else "not running", st["log"]))
+    if os.path.exists(CTRL):
+        print("proxy:", ctrl("STATS", timeout=5))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] not in ("run", "dump", "restore", "status"):
+        sys.exit(__doc__)
+    {"run": cmd_run, "dump": cmd_dump, "restore": cmd_restore, "status": cmd_status}[sys.argv[1]](sys.argv[2:])

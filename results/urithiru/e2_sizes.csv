@@ -1,0 +1,3 @@
+mb,rep,mode,storage,snapshot_mb,gpu_save_s,dump_total_s,criu_dump_s,gpu_restore_s,criu_restore_s,restore_total_s,verify_ok
+64,0,gpu-only,/tmp/gpuckpt-bench,64.0,0.0611,0.083,0,0.3129,0,0.3131,True
+512,0,gpu-only,/tmp/gpuckpt-bench,512.0,0.4253,0.4418,0,0.5412,0,0.5413,True

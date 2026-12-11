@@ -1,0 +1,4 @@
+build/
+.claude/
+*.pdf
+__pycache__/
