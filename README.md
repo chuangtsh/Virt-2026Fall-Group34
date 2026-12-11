@@ -23,6 +23,7 @@ https://claude.ai/artifact/27MQaUyWyyNrxHg4oC2L1i
 | `workloads/` | Test programs: `mlp_train` (neural-net training), `memfill` (fills N MB and verifies it) |
 | `scripts/bench.py` | Runs the experiments and writes CSV files to `results/<host>/` |
 | `scripts/install-criu-kernel.sh` | Installs the CRIU-enabled kernel next to the stock one on a Jetson |
+| `presentation/` | Talk slides ([open-slide](https://open-slide.dev)): deck in `slides/gpu-ckpt-jetson/index.tsx`; `npm install && npm run dev`, export with the Download menu in Chrome |
 
 ## Build
 
