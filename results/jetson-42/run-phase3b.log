@@ -1,0 +1,36 @@
+=== E5 wifi 17:34:54
+{'size': '64', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.7124, 'transfer_s': 5.1412, 'restore_s': 0.4991, 'downtime_s': 6.3527, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.1403, 'criu_dump_s': 0.0515, 'gpu_restore_s': 0.1242, 'criu_restore_s': 0.033, 'verify_ok': True}
+{'size': '64', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3821, 'transfer_s': 10.7911, 'restore_s': 0.9626, 'downtime_s': 12.1359, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.1764, 'criu_dump_s': 0.0632, 'gpu_restore_s': 0.1187, 'criu_restore_s': 0.0333, 'verify_ok': True}
+{'size': '64', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3817, 'transfer_s': 3.8038, 'restore_s': 0.5343, 'downtime_s': 4.7198, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.1724, 'criu_dump_s': 0.0628, 'gpu_restore_s': 0.123, 'criu_restore_s': 0.0343, 'verify_ok': True}
+{'size': '64', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3707, 'transfer_s': 3.8745, 'restore_s': 0.6974, 'downtime_s': 4.9425, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.1726, 'criu_dump_s': 0.0566, 'gpu_restore_s': 0.1213, 'criu_restore_s': 0.0329, 'verify_ok': True}
+{'size': '64', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3942, 'transfer_s': 15.2336, 'restore_s': 0.8648, 'downtime_s': 16.4927, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.1885, 'criu_dump_s': 0.0627, 'gpu_restore_s': 0.1211, 'criu_restore_s': 0.04, 'verify_ok': True}
+{'size': '512', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.1823, 'transfer_s': 73.9533, 'restore_s': 2.2455, 'downtime_s': 77.381, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.9694, 'criu_dump_s': 0.0609, 'gpu_restore_s': 0.3688, 'criu_restore_s': 0.0339, 'verify_ok': True}
+{'size': '512', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.2297, 'transfer_s': 46.4298, 'restore_s': 0.8508, 'downtime_s': 48.5103, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.8905, 'criu_dump_s': 0.0522, 'gpu_restore_s': 0.3689, 'criu_restore_s': 0.034, 'verify_ok': True}
+{'size': '512', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.2443, 'transfer_s': 43.9593, 'restore_s': 1.483, 'downtime_s': 46.6866, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.9177, 'criu_dump_s': 0.0513, 'gpu_restore_s': 0.3666, 'criu_restore_s': 0.0391, 'verify_ok': True}
+{'size': '512', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.2613, 'transfer_s': 54.5638, 'restore_s': 2.2194, 'downtime_s': 58.0445, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.9289, 'criu_dump_s': 0.0574, 'gpu_restore_s': 0.3628, 'criu_restore_s': 0.0353, 'verify_ok': True}
+{'size': '512', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.3079, 'transfer_s': 48.6786, 'restore_s': 1.4699, 'downtime_s': 51.4564, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.9784, 'criu_dump_s': 0.065, 'gpu_restore_s': 0.3623, 'criu_restore_s': 0.0348, 'verify_ok': True}
+{'size': 'mlp', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.4075, 'transfer_s': 3.0862, 'restore_s': 0.8727, 'downtime_s': 4.3663, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.0311, 'criu_dump_s': 0.0744, 'gpu_restore_s': 0.081, 'criu_restore_s': 0.0391, 'verify_ok': True}
+{'size': 'mlp', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2549, 'transfer_s': 6.0886, 'restore_s': 0.7648, 'downtime_s': 7.1083, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.0403, 'criu_dump_s': 0.0844, 'gpu_restore_s': 0.0879, 'criu_restore_s': 0.0407, 'verify_ok': True}
+{'size': 'mlp', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2612, 'transfer_s': 5.8427, 'restore_s': 1.3994, 'downtime_s': 7.5033, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.0403, 'criu_dump_s': 0.0732, 'gpu_restore_s': 0.08, 'criu_restore_s': 0.042, 'verify_ok': True}
+{'size': 'mlp', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2597, 'transfer_s': 1.4709, 'restore_s': 0.5655, 'downtime_s': 2.2961, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.0401, 'criu_dump_s': 0.0816, 'gpu_restore_s': 0.0856, 'criu_restore_s': 0.0428, 'verify_ok': True}
+{'size': 'mlp', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2562, 'transfer_s': 1.9056, 'restore_s': 0.6674, 'downtime_s': 2.8292, 'carry_s': 0.0, 'ssh_s': 0.9533, 'gpu_save_s': 0.0371, 'criu_dump_s': 0.0856, 'gpu_restore_s': 0.0835, 'criu_restore_s': 0.0408, 'verify_ok': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e5_migration_rsync_wifi.csv
+=== E5 wifi 2048 17:44:21
+{'size': '2048', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.2767, 'transfer_s': 183.0399, 'restore_s': 3.5582, 'downtime_s': 189.8748, 'carry_s': 0.0, 'ssh_s': 0.5584, 'gpu_save_s': 3.0237, 'criu_dump_s': 0.0671, 'gpu_restore_s': 1.4251, 'criu_restore_s': 0.0331, 'verify_ok': True}
+{'size': '2048', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.7936, 'transfer_s': 240.3256, 'restore_s': 2.0823, 'downtime_s': 246.2016, 'carry_s': 0.0, 'ssh_s': 0.5584, 'gpu_save_s': 3.1213, 'criu_dump_s': 0.057, 'gpu_restore_s': 1.4251, 'criu_restore_s': 0.0412, 'verify_ok': True}
+Traceback (most recent call last):
+  File "/home/vision/gpuckpt/scripts/bench.py", line 394, in <module>
+    cmds[sys.argv[1]]()
+  File "/home/vision/gpuckpt/scripts/bench.py", line 309, in migrate
+    text = wait_remote_log(to, log, done)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 90, in wait_remote_log
+    text = ssh(host, "cat %s 2>/dev/null || true" % shlex.quote(path))
+  File "/home/vision/gpuckpt/scripts/bench.py", line 67, in ssh
+    return sh(["ssh", "-o", "BatchMode=yes", host, command], **kw)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 53, in sh
+    raise RuntimeError("%s failed:\n%s%s" % (args, r.stdout, r.stderr))
+RuntimeError: ['ssh', '-o', 'BatchMode=yes', 'vision@jetson-43.local', 'cat /tmp/bench-e5.log 2>/dev/null || true'] failed:
+ssh: connect to host jetson-43.local port 22: No route to host
+
+ssh: connect to host jetson-43.local port 22: No route to host
+=== ALL-DONE 17:56:02

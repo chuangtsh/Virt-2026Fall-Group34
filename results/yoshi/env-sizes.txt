@@ -1,0 +1,30 @@
+argv: scripts/bench.py sizes --reps 5 --sizes 64,256,512,1024,2048 --dir /home/justinshih/e7-snap
+
+$ date
+Fri Dec 11 11:42:10 PM CST 2026
+
+$ uname -a
+Linux yoshi 5.15.0-204-generic #214-Ubuntu SMP Fri Nov 6 00:52:52 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+$ cat /etc/nv_tegra_release
+cat: /etc/nv_tegra_release: No such file or directory
+
+$ nvpmodel -q
+/bin/sh: 1: nvpmodel: not found
+
+$ /opt/criu/sbin/criu --version
+Version: 4.3.1
+GitID: v4.3.1
+
+$ nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+NVIDIA GeForce RTX 4090, 580.196.07
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           124Gi        21Gi       7.6Gi        74Mi        96Gi       102Gi
+Swap:          8.0Gi          0B       8.0Gi
+
+$ df -h /home/justinshih/e7-snap
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  1.8T  1.6T  157G  91% /
+

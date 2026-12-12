@@ -1,0 +1,34 @@
+argv: scripts/bench.py yolo --model yolov3 --images 100 --reps 5 --dir /home/vision/snap-e10
+
+$ date
+Fri Dec 11 08:56:56 PM CST 2026
+
+$ uname -a
+Linux jetson-42 5.15.148-criu-tegra #1 SMP PREEMPT Fri Dec 11 14:38:58 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+
+$ cat /etc/nv_tegra_release
+# R36 (release), REVISION: 4.7, GCID: 42132812, BOARD: generic, EABI: aarch64, DATE: Thu Sep 18 22:54:44 UTC 2025
+# KERNEL_VARIANT: oot
+TARGET_USERSPACE_LIB_DIR=nvidia
+TARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia
+
+$ nvpmodel -q
+NV Power Mode: MAXN_SUPER
+2
+
+$ /opt/criu/sbin/criu --version
+Version: 4.3.1
+GitID: v4.3.1
+
+$ nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+Orin (nvgpu), 540.4.0
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.8Gi       4.5Gi       1.0Mi       1.1Gi       5.4Gi
+Swap:          3.7Gi       970Mi       2.8Gi
+
+$ df -h /home/vision/snap-e10
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  937G  109G  781G  13% /
+

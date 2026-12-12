@@ -11,13 +11,14 @@ CFLAGS  := -O2 -Wall -Wextra -I$(CUDA_INC) -Isrc
 NVFLAGS := -O2 -arch=native -cudart shared $(CCBIN)
 
 BIN := build
-all: $(BIN)/gpu-proxy $(BIN)/libgpushim.so $(BIN)/mlp_train $(BIN)/memfill
+all: $(BIN)/gpu-proxy $(BIN)/libgpushim.so $(BIN)/mlp_train $(BIN)/memfill $(BIN)/callbench
 
 $(BIN):
 	mkdir -p $(BIN)
 
+# cuBLAS is opened with dlopen on first use, so the proxy does not link it.
 $(BIN)/gpu-proxy: src/proxy.c src/protocol.h | $(BIN)
-	gcc $(CFLAGS) $< -o $@ -L$(LIBCUDA_DIR) -lcuda
+	gcc $(CFLAGS) $< -o $@ -L$(LIBCUDA_DIR) -lcuda -ldl
 
 $(BIN)/libgpushim.so: src/shim.c src/protocol.h | $(BIN)
 	gcc $(CFLAGS) -fPIC -shared -fvisibility=hidden $< -o $@ -lpthread

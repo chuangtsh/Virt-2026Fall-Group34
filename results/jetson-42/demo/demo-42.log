@@ -1,0 +1,15 @@
+mlp_train: hidden=512 dim=256 samples=8192 batch=256 iters=1500 pid=711505
+iter      0 loss 2.31599518 t=0.002
+iter     20 loss 0.22219383 t=0.086
+iter     40 loss 0.05797786 t=0.170
+iter     60 loss 0.03294880 t=0.255
+iter     80 loss 0.02191724 t=0.339
+iter    100 loss 0.01495358 t=0.423
+iter    120 loss 0.01208304 t=0.509
+iter    140 loss 0.00964372 t=0.593
+iter    160 loss 0.00767130 t=0.677
+iter    180 loss 0.00757382 t=0.763
+iter    200 loss 0.00585247 t=0.848
+iter    220 loss 0.00593213 t=0.933
+iter    240 loss 0.00527705 t=1.018
+[gpushim] paused for checkpoint

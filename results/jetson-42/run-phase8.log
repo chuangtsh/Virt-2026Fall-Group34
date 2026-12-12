@@ -1,0 +1,68 @@
+== start Fri Dec 11 09:25:33 PM CST 2026
+== network baseline (1 GbE)
+[  5]   0.00-5.00   sec   556 MBytes   934 Mbits/sec    0             sender
+[  5]   0.00-5.04   sec   555 MBytes   923 Mbits/sec                  receiver
+
+iperf Done.
+ssh 1 GB: 108.22 MB/s
+ssh 1 GB: 108.77 MB/s
+ssh 1 GB: 107.96 MB/s
+rtt min/avg/max/mdev = 0.181/0.252/0.427/0.075 ms
+== E5 over 1 GbE
+{'size': '64', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3629, 'transfer_s': 0.992, 'restore_s': 0.4598, 'downtime_s': 1.8146, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.1725, 'criu_dump_s': 0.0638, 'gpu_restore_s': 0.1024, 'criu_restore_s': 0.0484, 'verify_ok': True}
+{'size': '64', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3602, 'transfer_s': 0.9692, 'restore_s': 0.4469, 'downtime_s': 1.7763, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.1679, 'criu_dump_s': 0.0651, 'gpu_restore_s': 0.1079, 'criu_restore_s': 0.0297, 'verify_ok': True}
+{'size': '64', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3617, 'transfer_s': 0.8815, 'restore_s': 0.4317, 'downtime_s': 1.675, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.1744, 'criu_dump_s': 0.0592, 'gpu_restore_s': 0.1065, 'criu_restore_s': 0.0321, 'verify_ok': True}
+{'size': '64', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3508, 'transfer_s': 0.9577, 'restore_s': 0.4317, 'downtime_s': 1.7402, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.1634, 'criu_dump_s': 0.0647, 'gpu_restore_s': 0.1088, 'criu_restore_s': 0.0329, 'verify_ok': True}
+{'size': '64', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 64.3, 'dump_s': 0.3915, 'transfer_s': 0.9906, 'restore_s': 0.4322, 'downtime_s': 1.8142, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.1831, 'criu_dump_s': 0.0606, 'gpu_restore_s': 0.1066, 'criu_restore_s': 0.0349, 'verify_ok': True}
+{'size': '512', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.1824, 'transfer_s': 4.9713, 'restore_s': 0.6612, 'downtime_s': 6.8149, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.9609, 'criu_dump_s': 0.0534, 'gpu_restore_s': 0.3283, 'criu_restore_s': 0.0321, 'verify_ok': True}
+{'size': '512', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.1713, 'transfer_s': 5.0414, 'restore_s': 0.6462, 'downtime_s': 6.8589, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.8651, 'criu_dump_s': 0.0661, 'gpu_restore_s': 0.3272, 'criu_restore_s': 0.0325, 'verify_ok': True}
+{'size': '512', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.204, 'transfer_s': 4.9762, 'restore_s': 0.6469, 'downtime_s': 6.8272, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.9094, 'criu_dump_s': 0.0576, 'gpu_restore_s': 0.3245, 'criu_restore_s': 0.0328, 'verify_ok': True}
+{'size': '512', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.2924, 'transfer_s': 5.0134, 'restore_s': 0.6558, 'downtime_s': 6.9615, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.9452, 'criu_dump_s': 0.0602, 'gpu_restore_s': 0.3296, 'criu_restore_s': 0.0318, 'verify_ok': True}
+{'size': '512', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 512.3, 'dump_s': 1.2239, 'transfer_s': 5.0293, 'restore_s': 0.6736, 'downtime_s': 6.9269, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.9149, 'criu_dump_s': 0.0516, 'gpu_restore_s': 0.3371, 'criu_restore_s': 0.0403, 'verify_ok': True}
+{'size': 'mlp', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.3283, 'transfer_s': 0.5319, 'restore_s': 0.4165, 'downtime_s': 1.2767, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.0408, 'criu_dump_s': 0.0733, 'gpu_restore_s': 0.0773, 'criu_restore_s': 0.0377, 'verify_ok': True}
+{'size': 'mlp', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2524, 'transfer_s': 0.6238, 'restore_s': 0.4349, 'downtime_s': 1.3111, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.0412, 'criu_dump_s': 0.0818, 'gpu_restore_s': 0.0881, 'criu_restore_s': 0.0405, 'verify_ok': True}
+{'size': 'mlp', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2524, 'transfer_s': 0.5795, 'restore_s': 0.4226, 'downtime_s': 1.2545, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.0462, 'criu_dump_s': 0.0788, 'gpu_restore_s': 0.0821, 'criu_restore_s': 0.0392, 'verify_ok': True}
+{'size': 'mlp', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2461, 'transfer_s': 0.4805, 'restore_s': 0.4277, 'downtime_s': 1.1542, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.0408, 'criu_dump_s': 0.0719, 'gpu_restore_s': 0.0799, 'criu_restore_s': 0.0395, 'verify_ok': True}
+{'size': 'mlp', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 19.0, 'dump_s': 0.2576, 'transfer_s': 0.5917, 'restore_s': 0.4164, 'downtime_s': 1.2657, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 0.0404, 'criu_dump_s': 0.0839, 'gpu_restore_s': 0.0784, 'criu_restore_s': 0.0361, 'verify_ok': True}
+{'size': '2048', 'rep': 0, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.3865, 'transfer_s': 18.8833, 'restore_s': 2.0917, 'downtime_s': 24.3615, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 3.1711, 'criu_dump_s': 0.057, 'gpu_restore_s': 1.7207, 'criu_restore_s': 0.0523, 'verify_ok': True}
+{'size': '2048', 'rep': 1, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.655, 'transfer_s': 18.8509, 'restore_s': 1.8566, 'downtime_s': 24.3624, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 3.1377, 'criu_dump_s': 0.076, 'gpu_restore_s': 1.48, 'criu_restore_s': 0.044, 'verify_ok': True}
+{'size': '2048', 'rep': 2, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.678, 'transfer_s': 18.9147, 'restore_s': 1.8356, 'downtime_s': 24.4283, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 3.0268, 'criu_dump_s': 0.0702, 'gpu_restore_s': 1.4574, 'criu_restore_s': 0.0454, 'verify_ok': True}
+{'size': '2048', 'rep': 3, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.7668, 'transfer_s': 18.8393, 'restore_s': 1.8817, 'downtime_s': 24.4878, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 3.1231, 'criu_dump_s': 0.0596, 'gpu_restore_s': 1.5002, 'criu_restore_s': 0.0456, 'verify_ok': True}
+{'size': '2048', 'rep': 4, 'via': 'rsync', 'snapshot_mb': 2048.3, 'dump_s': 3.7289, 'transfer_s': 18.8244, 'restore_s': 1.8288, 'downtime_s': 24.3822, 'carry_s': 0.0, 'ssh_s': 0.2533, 'gpu_save_s': 3.0856, 'criu_dump_s': 0.0694, 'gpu_restore_s': 1.4759, 'criu_restore_s': 0.0424, 'verify_ok': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e5_migration_rsync_gbe.csv
+== E10 YOLO moved to jetson-43
+darknet imports 15 CUDA/cuBLAS functions; missing in the shim: curandCreateGenerator curandGenerateUniform curandSetPseudoRandomGeneratorSeed
+{'model': 'yolov3-416', 'images': 100, 'kind': 'native', 'rep': 0, 'ms_per_image': 115.9, 'boxes': 2406, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+Traceback (most recent call last):
+  File "/home/vision/gpuckpt/scripts/bench.py", line 669, in <module>
+    cmds[sys.argv[1]]()
+  File "/home/vision/gpuckpt/scripts/bench.py", line 549, in yolo
+    return yolo_migrate(to, cmd, work, out, model, n, half, reference)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 586, in yolo_migrate
+    sh(["rsync", "-a", "--delete", work + "/", "%s:%s/" % (to, work)])  # picture list, cfg, links
+  File "/home/vision/gpuckpt/scripts/bench.py", line 60, in sh
+    raise RuntimeError("%s failed:\n%s%s" % (args, r.stdout, r.stderr))
+RuntimeError: ['rsync', '-a', '--delete', '/home/vision/snap-e10/e10/', 'vision@192.168.11.43:/home/vision/snap-e10/e10/'] failed:
+rsync: [Receiver] mkdir "/home/vision/snap-e10/e10" failed: No such file or directory (2)
+rsync error: error in file IO (code 11) at main.c(791) [Receiver=3.2.7]
+
+!! yolov3 migrate failed
+darknet imports 15 CUDA/cuBLAS functions; missing in the shim: curandCreateGenerator curandGenerateUniform curandSetPseudoRandomGeneratorSeed
+{'model': 'yolov3-tiny-416', 'images': 200, 'kind': 'native', 'rep': 0, 'ms_per_image': 19.75, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+Traceback (most recent call last):
+  File "/home/vision/gpuckpt/scripts/bench.py", line 669, in <module>
+    cmds[sys.argv[1]]()
+  File "/home/vision/gpuckpt/scripts/bench.py", line 549, in yolo
+    return yolo_migrate(to, cmd, work, out, model, n, half, reference)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 586, in yolo_migrate
+    sh(["rsync", "-a", "--delete", work + "/", "%s:%s/" % (to, work)])  # picture list, cfg, links
+  File "/home/vision/gpuckpt/scripts/bench.py", line 60, in sh
+    raise RuntimeError("%s failed:\n%s%s" % (args, r.stdout, r.stderr))
+RuntimeError: ['rsync', '-a', '--delete', '/home/vision/snap-e10/e10/', 'vision@192.168.11.43:/home/vision/snap-e10/e10/'] failed:
+rsync: [Receiver] mkdir "/home/vision/snap-e10/e10" failed: No such file or directory (2)
+rsync error: error in file IO (code 11) at main.c(791) [Receiver=3.2.7]
+
+!! tiny migrate failed
+(no leftover processes on jetson-42)
+19796 bash -c pgrep -fa "gpu-proxy|darknet|memfill|mlp_train" || echo "(no leftover processes on jetson-43)"
+== done Fri Dec 11 09:35:39 PM CST 2026

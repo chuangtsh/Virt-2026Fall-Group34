@@ -1,0 +1,4 @@
+rep,snapshot,dumped_at,booted_at,paused_after_iter,until_iter,restore_total_s,iters_after_restore,identical
+0,snap-mlp,2026-12-11 17:03:35,2026-12-11 18:10:26,1200,5000,0.2537,38,True
+1,snap-mlp,2026-12-11 17:03:35,2026-12-11 18:10:26,1200,5000,0.1787,38,True
+2,snap-mlp,2026-12-11 17:03:35,2026-12-11 18:10:26,1200,5000,0.1656,38,True

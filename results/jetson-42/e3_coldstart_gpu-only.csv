@@ -1,0 +1,6 @@
+rep,mode,cold_start_s,restore_to_next_iter_s,snapshot_mb
+0,gpu-only,0.1433,0.1926,72.5
+1,gpu-only,0.1432,0.1939,72.5
+2,gpu-only,0.1646,0.1927,72.5
+3,gpu-only,0.1636,0.2023,72.5
+4,gpu-only,0.1634,0.191,72.5

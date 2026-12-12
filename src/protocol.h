@@ -19,6 +19,9 @@ enum gs_op {
     OP_LAUNCH,        // req: gs_launch + arg buffer (no reply)
     OP_SYNC,          // req: -                   resp: -
     OP_MEMINFO,       // req: -                   resp: u64 free, u64 total
+    OP_BLAS_CREATE,   // req: u64 handle number   (no reply)
+    OP_BLAS_DESTROY,  // req: u64 handle number   (no reply)
+    OP_BLAS_SGEMM,    // req: gs_sgemm            (no reply)
 };
 
 // Status values in replies. 0 = success; small numbers are cudaError_t codes.
@@ -37,3 +40,10 @@ typedef struct {
     uint32_t shmem;
     uint32_t argsize;   // followed by argsize bytes laid out as the kernel expects
 } gs_launch;
+
+// cublasSgemm with host-side alpha and beta (cuBLAS's default pointer mode).
+typedef struct {
+    uint64_t handle, A, B, C;
+    int32_t transa, transb, m, n, k, lda, ldb, ldc;
+    float alpha, beta;
+} gs_sgemm;

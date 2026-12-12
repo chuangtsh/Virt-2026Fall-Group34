@@ -1,0 +1,30 @@
+== start Fri Dec 11 09:36:18 PM CST 2026
+darknet imports 15 CUDA/cuBLAS functions; missing in the shim: curandCreateGenerator curandGenerateUniform curandSetPseudoRandomGeneratorSeed
+{'model': 'yolov3-416', 'images': 100, 'kind': 'native', 'rep': 0, 'ms_per_image': 116.17, 'boxes': 2406, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-416', 'images': 100, 'rep': 0, 'to': 'vision@192.168.11.43', 'gpu_mb': 1249.5, 'snapshot_mb': 2000.1, 'dump_s': 3.385, 'transfer_s': 18.333, 'restore_s': 1.96, 'downtime_s': 23.679, 'gpu_save_s': 2.032, 'criu_dump_s': 0.983, 'gpu_restore_s': 1.076, 'criu_restore_s': 0.547, 'boxes': 2406, 'identical_to_native': True}
+{'model': 'yolov3-416', 'images': 100, 'rep': 1, 'to': 'vision@192.168.11.43', 'gpu_mb': 1249.5, 'snapshot_mb': 1998.0, 'dump_s': 3.433, 'transfer_s': 18.316, 'restore_s': 1.802, 'downtime_s': 23.55, 'gpu_save_s': 1.967, 'criu_dump_s': 0.98, 'gpu_restore_s': 0.958, 'criu_restore_s': 0.506, 'boxes': 2406, 'identical_to_native': True}
+{'model': 'yolov3-416', 'images': 100, 'rep': 2, 'to': 'vision@192.168.11.43', 'gpu_mb': 1249.5, 'snapshot_mb': 2009.4, 'dump_s': 3.473, 'transfer_s': 18.418, 'restore_s': 1.769, 'downtime_s': 23.66, 'gpu_save_s': 1.878, 'criu_dump_s': 1.0, 'gpu_restore_s': 0.952, 'criu_restore_s': 0.504, 'boxes': 2406, 'identical_to_native': True}
+{'model': 'yolov3-416', 'images': 100, 'rep': 3, 'to': 'vision@192.168.11.43', 'gpu_mb': 1249.5, 'snapshot_mb': 2013.3, 'dump_s': 3.516, 'transfer_s': 18.485, 'restore_s': 1.768, 'downtime_s': 23.769, 'gpu_save_s': 1.94, 'criu_dump_s': 1.002, 'gpu_restore_s': 0.962, 'criu_restore_s': 0.466, 'boxes': 2406, 'identical_to_native': True}
+{'model': 'yolov3-416', 'images': 100, 'rep': 4, 'to': 'vision@192.168.11.43', 'gpu_mb': 1249.5, 'snapshot_mb': 1992.9, 'dump_s': 3.446, 'transfer_s': 18.296, 'restore_s': 1.719, 'downtime_s': 23.461, 'gpu_save_s': 1.842, 'criu_dump_s': 1.009, 'gpu_restore_s': 0.944, 'criu_restore_s': 0.455, 'boxes': 2406, 'identical_to_native': True}
+wrote /home/vision/gpuckpt/results/jetson-42/e10_yolo_yolov3-416_migrate_gbe.csv
+darknet imports 15 CUDA/cuBLAS functions; missing in the shim: curandCreateGenerator curandGenerateUniform curandSetPseudoRandomGeneratorSeed
+{'model': 'yolov3-tiny-416', 'images': 200, 'kind': 'native', 'rep': 0, 'ms_per_image': 19.93, 'boxes': 5192, 'identical_to_native': True, 'app_gpu_files': '/dev/nvgpu/igpu0/ctrl /dev/nvmap', 'gpu_mb': '', 'snapshot_mb': '', 'dump_s': '', 'restore_s': ''}
+{'model': 'yolov3-tiny-416', 'images': 200, 'rep': 0, 'to': 'vision@192.168.11.43', 'gpu_mb': 206.7, 'snapshot_mb': 477.9, 'dump_s': 1.245, 'transfer_s': 4.675, 'restore_s': 0.723, 'downtime_s': 6.643, 'gpu_save_s': 0.348, 'criu_dump_s': 0.387, 'gpu_restore_s': 0.24, 'criu_restore_s': 0.166, 'boxes': 5192, 'identical_to_native': True}
+{'model': 'yolov3-tiny-416', 'images': 200, 'rep': 1, 'to': 'vision@192.168.11.43', 'gpu_mb': 206.7, 'snapshot_mb': 476.2, 'dump_s': 0.97, 'transfer_s': 4.665, 'restore_s': 0.695, 'downtime_s': 6.329, 'gpu_save_s': 0.359, 'criu_dump_s': 0.375, 'gpu_restore_s': 0.233, 'criu_restore_s': 0.154, 'boxes': 5192, 'identical_to_native': True}
+Traceback (most recent call last):
+  File "/home/vision/gpuckpt/scripts/bench.py", line 670, in <module>
+    cmds[sys.argv[1]]()
+  File "/home/vision/gpuckpt/scripts/bench.py", line 549, in yolo
+    return yolo_migrate(to, cmd, work, out, model, n, half, reference)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 594, in yolo_migrate
+    dump = json.loads(sh([GPUCKPT, "dump", snap]))
+  File "/home/vision/gpuckpt/scripts/bench.py", line 60, in sh
+    raise RuntimeError("%s failed:\n%s%s" % (args, r.stdout, r.stderr))
+RuntimeError: ['/home/vision/gpuckpt/gpuckpt', 'dump', '/home/vision/snap-e10/snap-e10'] failed:
+gpuckpt: criu dump failed; see /home/vision/snap-e10/snap-e10/criu/dump.log
+
+
+!! tiny migrate failed
+(no leftover processes on jetson-42)
+(no leftover processes on jetson-43)
+== done Fri Dec 11 09:40:46 PM CST 2026

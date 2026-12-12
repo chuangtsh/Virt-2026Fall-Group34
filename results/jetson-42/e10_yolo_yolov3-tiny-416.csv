@@ -1,0 +1,16 @@
+model,images,kind,rep,ms_per_image,boxes,identical_to_native,app_gpu_files,gpu_mb,snapshot_mb,dump_s,restore_s
+yolov3-tiny-416,200,native,0,20.15,5192,True,/dev/nvgpu/igpu0/ctrl /dev/nvmap,,,,
+yolov3-tiny-416,200,native,1,20.08,5192,True,/dev/nvgpu/igpu0/ctrl /dev/nvmap,,,,
+yolov3-tiny-416,200,native,2,19.7,5192,True,/dev/nvgpu/igpu0/ctrl /dev/nvmap,,,,
+yolov3-tiny-416,200,native,3,20.03,5192,True,/dev/nvgpu/igpu0/ctrl /dev/nvmap,,,,
+yolov3-tiny-416,200,native,4,19.63,5192,True,/dev/nvgpu/igpu0/ctrl /dev/nvmap,,,,
+yolov3-tiny-416,200,shim,0,21.5,5192,True,,,,,
+yolov3-tiny-416,200,shim,1,22.06,5192,True,,,,,
+yolov3-tiny-416,200,shim,2,22.27,5192,True,,,,,
+yolov3-tiny-416,200,shim,3,21.51,5192,True,,,,,
+yolov3-tiny-416,200,shim,4,21.4,5192,True,,,,,
+yolov3-tiny-416,200,restore,0,,5192,True,,206.7,483.0,0.804,0.339
+yolov3-tiny-416,200,restore,1,,5192,True,,206.7,483.0,0.804,0.381
+yolov3-tiny-416,200,restore,2,,5192,True,,206.7,483.0,0.804,0.338
+yolov3-tiny-416,200,restore,3,,5192,True,,206.7,483.0,0.804,0.34
+yolov3-tiny-416,200,restore,4,,5192,True,,206.7,483.0,0.804,0.337

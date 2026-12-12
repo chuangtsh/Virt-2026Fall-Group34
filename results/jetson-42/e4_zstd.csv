@@ -1,0 +1,5 @@
+snapshot,orig_mb,level,zst_mb,ratio,compress_s,decompress_s
+vision/snap-mlp,72.5,1,64.9,1.12,0.130,0.271
+vision/snap-mlp,72.5,3,64.8,1.12,0.194,0.289
+snap-nvme-e4/e2,2048.0,1,2048.0,1.00,3.649,3.670
+snap-nvme-e4/e2,2048.0,3,2048.0,1.00,3.891,3.810

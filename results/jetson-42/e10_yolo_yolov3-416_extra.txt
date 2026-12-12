@@ -1,0 +1,21 @@
+# jetson-42, 2026-12-11 ~21:02. Run by hand after bench.py yolo, same snapshot (~/snap-e10/snap-e10,
+# YOLOv3-416 paused after 48 of 100 images), GPUCKPT_BUILD=~/gpuckpt/build-blas, CRIU 4.3.1.
+
+# 8 more restores, split into GPU and CRIU parts; each run finished and its boxes were compared with
+# the native run's coco_results.json. (bench.py's rep 2 took 16.2 s total; only the total was kept.)
+restore 1: gpu 0.94  criu 0.41  total 1.35  identical  avail 5080 MB
+restore 2: gpu 0.92  criu 0.40  total 1.32  identical  avail 5083 MB
+restore 3: gpu 0.92  criu 0.41  total 1.33  identical  avail 5077 MB
+restore 4: gpu 0.93  criu 0.40  total 1.33  identical  avail 5076 MB
+restore 5: gpu 0.92  criu 0.40  total 1.32  identical  avail 5074 MB
+restore 6: gpu 0.93  criu 0.42  total 1.35  identical  avail 5064 MB
+restore 7: gpu 0.95  criu 0.43  total 1.39  identical  avail 5071 MB
+restore 8: gpu 0.98  criu 0.42  total 1.40  identical  avail 5083 MB
+
+# Cold start, native, no shim: process start to first detection written
+# (./darknet detect yolov3-416.cfg yolov3.weights data/dog.jpg; cfg = cfg/yolov3.cfg with batch=1, 416x416)
+cold start to first detection: 5.362 s  (Predicted in 0.230882)
+cold start to first detection: 5.150 s  (Predicted in 0.235540)
+cold start to first detection: 5.137 s  (Predicted in 0.233689)
+cold start to first detection: 5.190 s  (Predicted in 0.226734)
+cold start to first detection: 5.211 s  (Predicted in 0.240986)

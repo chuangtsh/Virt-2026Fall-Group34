@@ -1,0 +1,11 @@
+=== E6b latency 19:44:00
+Traceback (most recent call last):
+  File "/home/vision/gpuckpt/scripts/bench.py", line 496, in <module>
+    cmds[sys.argv[1]]()
+  File "/home/vision/gpuckpt/scripts/bench.py", line 358, in latency
+    wait_log(log, r"^done", timeout=30)
+  File "/home/vision/gpuckpt/scripts/bench.py", line 88, in wait_log
+    raise RuntimeError("timed out waiting for %r in %s" % (pattern, path))
+RuntimeError: timed out waiting for '^done' in /tmp/bench-e6b.log
+(no leftover processes)
+=== ALL-DONE 19:44:32
