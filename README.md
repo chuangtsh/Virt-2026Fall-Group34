@@ -27,6 +27,7 @@ https://claude.ai/artifact/27MQaUyWyyNrxHg4oC2L1i
 | `scripts/build-darknet.sh`, `scripts/build-samples.sh` | Build darknet (YOLO, E10/E11) and NVIDIA's cuda-samples (E9), source unchanged |
 | `results/` | CSVs and logs per machine: `jetson-42`, `jetson-43`, `yoshi` (E7), `urithiru` (first laptop tests) |
 | `EXPERIMENTS.md` | Runbook and results of every experiment (Traditional Chinese) |
+| `video/` | Demo recordings, `cut-demos.py` (speeds up the waits for the deck), narration script for the recorded talk (`narration.md`, `tts/`) |
 | `presentation/` | Talk slides ([open-slide](https://open-slide.dev)): deck in `slides/gpu-ckpt-jetson/index.tsx`, exports in `export/`; `npm install && npm run dev` |
 
 ## Build

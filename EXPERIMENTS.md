@@ -57,7 +57,7 @@
 | E11 | 完成（22:22–23:18）：原生、shim、在第 156 個 iteration 搬到 jetson-43 各 5 次；單板 restore 5 次（23:47–00:06）；重做原生、shim、單板 restore 各 5 次（00:09–01:03） | `e11_finetune.csv`、`e11_finetune_curves.csv`、`run-phase9.log`、`e11_finetune*_local.csv`、`run-phase10.log`、`e11_finetune*_rerun.csv`、`run-phase11.log` |
 
 - 檔名有 `_stale-basis` 的是無效數據：rsync 拿遠端舊的 snapshot 做差量傳輸，傳輸時間偏快。留著當紀錄，不要用。
-- 結果已經填進簡報（第 5 階段）：正式報告第 9–11 頁照三個問題整理，每個實驗的圖在備用頁第 17–22 頁。
+- 結果已經填進簡報（第 5 階段）：正式報告第 11–13 頁照三個問題整理，每個實驗的圖在備用頁第 19–24 頁。第 8–9 頁是實機 demo 影片（YOLOv3 單板 restore、跨板遷移）。
 - **E11 重點**（jetson-42 → jetson-43，YOLOv3-tiny 在 coco128 上 fine-tune 300 個 iteration；中位數 [最小–最大]，各 5 次）：
 
   | | 每個 iteration | 300 個的總時間 | 最後 50 個 iteration 的平均 loss | app 開著的 GPU 裝置檔 |
@@ -748,7 +748,7 @@ $(ls ~/gpuckpt/sysroot/ld-linux*) --library-path ~/gpuckpt/sysroot build/mlp_tra
 
 ## 第 5 階段：畫圖與填簡報
 
-- 每個實驗一張圖，放在備用頁第 17–22 頁；正式報告第 9–11 頁再把它們照三個問題整理（見最後一條）。
+- 每個實驗一張圖，放在備用頁第 19–24 頁；正式報告第 11–13 頁再把它們照三個問題整理（見下面兩條）。
 - 圖直接畫在簡報裡（用 CSV 的數字），匯出的 PDF 才會是向量圖，所以不另外寫畫圖程式。
 - 每張圖都標註：板子、功耗模式、次數（中位數，誤差線用最小值到最大值）。
 - E5 用堆疊長條圖，分成 dump / 傳輸 / restore；E2 用折線圖。
@@ -762,6 +762,11 @@ $(ls ~/gpuckpt/sysroot/ld-linux*) --library-path ~/gpuckpt/sysroot build/mlp_tra
   - **合併的頁面：** 流程和工程合成一頁，相關研究和批評合成一頁；Status 頁拿掉，內容併進「限制與下一步」。
   - **講稿：** 正式報告的部分 1,187 字，約 9–10 分鐘。
   - **備用頁：** 原本 6 頁結果、實驗總表和工程細節移到 References 後面，標成 Backup，講稿保留，問答時用。
+- **2026-12-14 加上實機 demo 影片：**
+  - **新增第 8–9 頁：** 「How it runs」之後放兩段錄影（`video/demo-single-small.mp4`、`video/demo-migrate-small.mp4`）：jetson-42 上的 YOLOv3 做 checkpoint 再 restore（dump 2.82 s、restore 1.38 s），以及搬到 jetson-43（1.9 GB，複製 17.5 s，停機 21.7 s）。每塊板子讀自己的鏡頭，只有偵測程式被 checkpoint 和搬移。
+  - **加速：** `video/cut-demos.py` 只加速等待的部分（載入、rsync、log 捲動），畫面標「N× speed」，checkpoint 和 restore 保持原速；兩段各約 33 s。換頁時影片從頭播，PDF 匯出顯示靜止畫面。
+  - **結果頁移到 11–13 頁，備用頁移到 19–24 頁。**
+  - **講稿：** 重寫成影片旁白，demo 頁按影片秒數分段。給語音模型的逐字稿在 `video/narration.md` 和 `video/tts/`；用 150 wpm 試念全長約 8.9 分鐘。
 
 ## 程式狀態
 

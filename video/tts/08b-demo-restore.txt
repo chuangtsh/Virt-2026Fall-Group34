@@ -1,0 +1,1 @@
+Now we checkpoint it: one point two five gigabytes of GPU memory and the process, saved in two point eight seconds. The detector is gone.

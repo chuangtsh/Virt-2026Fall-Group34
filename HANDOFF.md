@@ -25,7 +25,7 @@ the CUDA VMM API to reserve one fixed 16 GB address range, so pointers inside th
 | CRIU-enabled kernel (`5.15.148-criu-tegra`) | Installed and the default boot entry on both boards |
 | Migration jetson-42 → jetson-43 | Works over 1 GbE and WiFi, with `--sysroot` (the boards' glibc differ) |
 | Experiments E1–E11 | All done; CSVs and logs in `results/`, write-up in `EXPERIMENTS.md` |
-| Talk | 10-minute deck, 13 pages plus backup slides; PDF and PPTX in `presentation/export/` |
+| Talk | 10-minute deck, 15 pages (two of them demo videos) plus backup slides; PDF and PPTX in `presentation/export/`; narration script for the recorded talk in `video/narration.md` |
 
 ## Results in one table
 
@@ -46,7 +46,9 @@ checksum match a run that was never stopped.
 | E10 | Real detector? | darknet YOLOv3: the same 2,406 boxes native, restored and moved; +3.7% per image; restore 1.4 s vs. start over 5.2 s; moving 2 GB takes 24 s |
 | E11 | Is training progress kept? | YOLOv3-tiny fine-tuning: no jump in loss after a move (p = 0.18) or a restore (p = 0.79); restore 4.4 s, move 21 s, vs. 41 s / 110 s to restart from backup / scratch |
 
-Page 4 of the deck shows a real move recorded for the talk: `results/jetson-42/demo/`.
+Page 4 of the deck shows a real move recorded for the talk: `results/jetson-42/demo/`. Pages 8–9 play
+screen recordings of YOLOv3 being checkpointed and restored on jetson-42, then moved to jetson-43
+(originals in `video/`, sped-up cuts made by `video/cut-demos.py`).
 
 ## Machines
 
@@ -76,9 +78,9 @@ it with `CRIU=/opt/criu/sbin/criu`.
 
 ## What is left
 
-1. **Talk:** team member names on the cover (page 1); rehearse to 9:45 (the notes come to about
-   9–10 minutes). The plan also asked for a backup demo video; a screen recording of
-   `bench.py migrate --sizes mlp --reps 1` would do.
+1. **Talk:** team member names on the cover (page 1). The talk is delivered as a recorded video: the
+   narration in `video/tts/` (one clip per page, demo pages split at the video's cue times) is
+   voiced with a TTS model; read at 150 words per minute it comes to about 8.9 minutes.
 2. **Related work:** the LAAS-SARA paper (hal-05497213) is still unread and not in the deck. Its
    content in the original Gemini chat was guessed, not checked.
 3. **Plan document:** its status section is out of date (shared document; update with the team).

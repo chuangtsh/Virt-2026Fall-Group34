@@ -1,0 +1,1 @@
+Restore takes one point four seconds, and it carries on where it stopped: frame fifty-six, then frame sixty.
