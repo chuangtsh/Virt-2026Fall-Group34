@@ -157,6 +157,13 @@ const ArrowRight = ({ width = 96 }: { width?: number }) => (
 
 /* ---------- 01 cover ---------- */
 
+const Member = ({ name, id }: { name: string; id: string }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <span style={{ fontSize: 30, fontWeight: 700, color: 'var(--osd-text)' }}>{name}</span>
+    <span style={{ fontFamily: mono, fontSize: 22 }}>{id}</span>
+  </div>
+);
+
 const Cover: Page = () => (
   <div
     style={{
@@ -216,7 +223,12 @@ const Cover: Page = () => (
         color: ink.muted,
       }}
     >
-      <span>[ Team member names ]</span>
+      <div style={{ display: 'flex', gap: 48 }}>
+        <Member name="李敬紳" id="112000202" />
+        <Member name="莊宗翰" id="113030002" />
+        <Member name="林柏均" id="113033150" />
+        <Member name="施閔智" id="112062109" />
+      </div>
       <span style={{ fontFamily: mono, fontSize: 24 }}>
         2 × Jetson Orin Nano Super 8 GB · JetPack 6.2.1 · CUDA 12.6
       </span>
@@ -2215,7 +2227,7 @@ const Takeaway: Page = () => (
       <Constraint label="Cheap" text="16 µs per waiting call, 2–4% on real work; not slower than the driver route" />
       <Constraint label="Worth it" text="When state is slow to rebuild: restore a detector, move a training run" />
     </div>
-    <div style={{ fontSize: 48, fontWeight: 800, color: 'var(--osd-accent)', marginTop: 80 }}>Questions?</div>
+    <div style={{ fontSize: 48, fontWeight: 800, color: 'var(--osd-accent)', marginTop: 80 }}>Thank you</div>
     <Footer />
   </div>
 );
@@ -2323,7 +2335,7 @@ export const notes: (string | undefined)[] = [
   `Second: what does it cost? Saving grows linearly with GPU memory, about 650 MB per second, so 2 GB dump in about 3 seconds. Moving is dominated by the network: 2 GB take 24 seconds on gigabit Ethernet, 19 of them on the wire; you saw that in the demo. Now, the CRIUgpu critique. A call that waits for the proxy pays one socket round trip, about 16 microseconds; calls that don't wait, 1 to 4. On real work, that is 2 to 4 percent. And against the driver route, NVIDIA's cuda-checkpoint plus CRIU on an RTX 4090, we are not slower: 2.3 against 2.9 seconds to dump, 0.6 against 1.2 to restore, because the driver route copies GPU memory twice.`,
   `Third: when is it worth it? It depends on how hard the state is to rebuild. The detector: a restore brings it back in 1.4 seconds, 3.5 times sooner than starting over. But moving it is not worth it: over 20 seconds, as you saw, while the target could start its own copy in 5. Training is different. Stopped in iteration 156, restarting from darknet's backup redoes 55 iterations, 41 seconds; from scratch, 110. Restoring costs 4.4 seconds, moving 21, and both keep the progress and the optimizer's momentum. So the rule: restore whenever rebuilding is slower than loading back; move only what the target cannot rebuild.`,
   `Limits. We forward only part of CUDA, so cuDNN and PyTorch don't run yet. Big copies cross a socket at about 2 GB per second. And both boards need the same software and a free process ID. Next: device queries and header variables, which would unblock 16 more programs. And one idea straight from this course: our migration is stop-and-copy. Since the network dominates, the next step is pre-copy, like VM live migration: send the snapshot while the app still runs, and skip what the target already has.`,
-  `To close: a layer between the program and the GPU turns closed driver state into state we own. That is what lets us save it and move it, on a board whose driver cannot. It is exact, cheap per call, and worth it whenever the state is slow to rebuild. Thank you. We are happy to take questions.`,
+  `To close: a layer between the program and the GPU turns closed driver state into state we own. That is what lets us save it and move it, on a board whose driver cannot. It is exact, cheap per call, and worth it whenever the state is slow to rebuild. Thank you.`,
   undefined,
   undefined,
   `Eleven experiments, each answering one question. Every number is the median of five runs, and the bars on the charts show the fastest and slowest run. They feed the talk's three questions: does it work (E1, E8 to E11), what does it cost (E2, E4 to E7), and when is it worth it (E3, E10, E11)? E8 to E11 came out of looking for holes in our own argument: a real power cut, code we did not write, a real detector, and real training. E7 ran on an x86 workstation with an RTX 4090, since the Jetson driver has no checkpoint API to compare with; everything else ran on the boards. Migration is measured over both 1 GbE and WiFi; we dropped USB, since it adds a medium but not an argument.`,

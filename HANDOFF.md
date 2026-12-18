@@ -1,4 +1,4 @@
-# Handoff: GPU checkpoint/restore on Jetson (status as of 2026-12-12)
+# Handoff: GPU checkpoint/restore on Jetson (status as of 2026-12-18)
 
 Read this first, then `README.md` for how the code is used and `EXPERIMENTS.md` for every
 experiment's commands, numbers and caveats (Traditional Chinese). Plan and background:
@@ -78,9 +78,7 @@ it with `CRIU=/opt/criu/sbin/criu`.
 
 ## What is left
 
-1. **Talk:** team member names on the cover (page 1). The talk is delivered as a recorded video: the
-   narration in `video/tts/` (one clip per page, demo pages split at the video's cue times) is
-   voiced with a TTS model; read at 150 words per minute it comes to about 8.9 minutes.
+1. **Talk:** record the video; steps in "Making the talk video" below.
 2. **Related work:** the LAAS-SARA paper (hal-05497213) is still unread and not in the deck. Its
    content in the original Gemini chat was guessed, not checked.
 3. **Plan document:** its status section is out of date (shared document; update with the team).
@@ -89,6 +87,57 @@ it with `CRIU=/opt/criu/sbin/criu`.
 5. **Cleanup at the end of the course:** yoshi (undo commands in the `EXPERIMENTS.md` change log);
    on the boards, `~/darknet` (both), `~/cuda-samples` and `~/cuda-samples-bin` (jetson-42) and snapshot folders can go, and the stock kernel is
    one boot-menu choice away (below).
+
+## Making the talk video
+
+The talk is a recorded video of at most 10 minutes: the first 15 pages of the deck, narrated by a
+TTS voice, with the demo recordings playing on pages 8 and 9. Output: mp4, 1920×1080, 30 fps.
+There is no live Q&A; the talk ends with "Thank you" on page 15.
+
+Everything needed is in this repo on `main`: `git clone git@github.com:chuangtsh/Virt-Project.git`
+(private, so the machine needs access to it).
+
+| Material | Path |
+| --- | --- |
+| Narration, 22 clips (the TTS model's input) | `video/tts/*.txt` |
+| Timeline, cue times on the demo pages, pronunciation, full script | `video/narration.md` |
+| Slides: pages 1–15 only (16–25 are backup slides) | `presentation/export/gpu-ckpt-jetson.pdf` (also `.pptx`) |
+| Page 8 demo (33.2 s, silent) | `presentation/slides/gpu-ckpt-jetson/assets/demo-single.mp4` |
+| Page 9 demo (32.9 s, silent) | `presentation/slides/gpu-ckpt-jetson/assets/demo-migrate.mp4` |
+
+1. **Voice:** one audio file per `.txt`, with the same name, in `video/audio/` (`02-why.txt` →
+   `audio/02-why.wav`). The text is already written as spoken (numbers spelled out, CRIU as
+   "kree-you"); give it to the model as it is.
+2. **Check the lengths:**
+   - Each of the 9 demo clips (`08a`–`09e`) must fit the 最長 (longest) column of the timeline in
+     `narration.md`, or it runs into the next clip. If one is too long, speed up the voice; do not
+     cut the video.
+   - The whole talk comes to about 8.8 minutes at 150 words per minute and must stay under 10, so
+     speak no slower than 135 words per minute.
+3. **Slide images:** pages 1–15 of the PDF as 1920×1080 PNGs, for example with `pdftoppm`
+   (poppler-utils):
+   ```
+   pdftoppm -png -f 1 -l 15 -scale-to-x 1920 -scale-to-y 1080 presentation/export/gpu-ckpt-jetson.pdf slides/p
+   ```
+4. **Edit** (any video editor, or ffmpeg):
+   - Pages 1–7 and 10–15: the page's image with its audio; the page lasts the audio's length plus
+     about 1 s.
+   - Page 8: page 8's image as background, with `demo-single.mp4` scaled to 1680×788 at x=120,
+     y=190 (exactly over the still in the PDF). The page lasts the video's 33.2 s. `08a`–`08d`
+     start 0:00, 0:08.8, 0:18.6 and 0:26.5 into the page.
+   - Page 9: the same with `demo-migrate.mp4` (32.9 s); `09a`–`09e` start at 0:00, 0:04.6, 0:08.6,
+     0:16.8 and 0:24.6.
+   - Do not speed up or cut the demo videos any further: the cue times are set to these cuts, and
+     the "N× speed" labels must stay. Checkpoint and restore play at real speed, matching the
+     numbers in the talk.
+5. **Export:** mp4, 1920×1080, 30 fps, H.264 + AAC.
+6. **Watch it once:** the narration matches the screen (畫面上 column of the timeline), no clips
+   overlap, and the total is under 10 minutes.
+
+Do not record the deck in a browser instead: it uses Apple's system fonts, so the layout shifts on
+Linux, and Chromium cannot play the demo videos (no H.264). If you must, use Google Chrome and
+Node 22 or newer, then `cd presentation && npm ci && npm run dev`. There is no need to rerun
+`video/cut-demos.py`: the cut videos are committed.
 
 ## How the Jetson kernel was built (to reproduce)
 
