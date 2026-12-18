@@ -5,7 +5,7 @@
 - **語音模型的輸入：** `tts/` 裡每個 `.txt` 是一段音檔，請各生成一個同名音檔（例如 `tts/02-why.txt` → `audio/02-why.wav`）。
   這些檔案已經寫成「念出來的樣子」：數字寫成英文字、縮寫拆開，語音模型不用自己猜。
 - **下面的「全文」** 是正常寫法（有數字），跟簡報 presenter view 裡的 speaker notes 一樣，給人看、對稿用。
-- **長度：** 用 macOS 內建語音以每分鐘 150 字試念，全部約 **8.9 分鐘**；每分鐘 135 字約 9.7 分鐘，所以語速不要比 135 慢。
+- **長度：** 用 macOS 內建語音以每分鐘 150 字試念，全部約 **8.8 分鐘**；每分鐘 135 字約 9.6 分鐘，所以語速不要比 135 慢。
 - **Demo 影片已加速：** 只加速等待的部分（darknet 載入、rsync 複製、log 捲動），畫面上有「N× speed」標示。checkpoint 和 restore 本身都是原速。
   原始錄影在 `demo-*-small.mp4`，剪輯腳本是 `cut-demos.py`，輸出到簡報的 `assets/`。
 
@@ -36,7 +36,7 @@
 | 12 | `12-q2-cost` | 0:00 | – | 53.5 s | Q2：成本 |
 | 13 | `13-q3-worth` | 0:00 | – | 46.4 s | Q3：何時值得 |
 | 14 | `14-limits` | 0:00 | – | 36.0 s | 限制與下一步 |
-| 15 | `15-takeaway` | 0:00 | – | 18.8 s | 結論、Q&A |
+| 15 | `15-takeaway` | 0:00 | – | 16.6 s | 結論 |
 
 第 8 頁影片 33.2 s，第 9 頁 32.9 s（最後一格停住 1.5–2.5 s，讓最後一句講完）。
 
@@ -113,4 +113,4 @@ Third: when is it worth it? It depends on how hard the state is to rebuild. The 
 Limits. We forward only part of CUDA, so cuDNN and PyTorch don't run yet. Big copies cross a socket at about 2 GB per second. And both boards need the same software and a free process ID. Next: device queries and header variables, which would unblock 16 more programs. And one idea straight from this course: our migration is stop-and-copy. Since the network dominates, the next step is pre-copy, like VM live migration: send the snapshot while the app still runs, and skip what the target already has.
 
 **15. Takeaway**
-To close: a layer between the program and the GPU turns closed driver state into state we own. That is what lets us save it and move it, on a board whose driver cannot. It is exact, cheap per call, and worth it whenever the state is slow to rebuild. Thank you. We are happy to take questions.
+To close: a layer between the program and the GPU turns closed driver state into state we own. That is what lets us save it and move it, on a board whose driver cannot. It is exact, cheap per call, and worth it whenever the state is slow to rebuild. Thank you.
