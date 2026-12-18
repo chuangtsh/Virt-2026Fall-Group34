@@ -1,0 +1,1 @@
+A layer between the program and the GPU turns closed driver state into state we own: exact, cheap per call, and worth it whenever state is slow to rebuild. Thank you.

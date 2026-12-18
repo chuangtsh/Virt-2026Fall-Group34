@@ -1,1 +1,0 @@
-This is YOLO version three in darknet, unchanged, detecting objects in a camera feed on Jetson forty-two.

@@ -1,0 +1,1 @@
+A checkpoint drains GPU work, saves buffers and kernels, and lets kree-you freeze the app; restore is the reverse. Just running kree-you on a Jetson took real work: a rebuilt kernel with five kree-you options and matching GPU modules, and kree-you built from source, because apt's version crashed on every restore.

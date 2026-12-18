@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Speed up the slow parts of the two demo recordings for the talk.
+"""Cut the two demo recordings for the 5-minute video.
 
 Every part that is not real time gets an "N× speed" label, so nobody mistakes it
 for the real downtime. Writes the cut videos and a still for the slide (shown in
@@ -16,20 +16,23 @@ FONT = "/System/Library/Fonts/SFNSMono.ttf"
 
 # (start s, end s, speed, what is on screen), times in the original recording.
 # The last frame is held for HOLD seconds so the narration can finish.
+# Cut for the 5-minute video: the detector's start-up is left out, and only the
+# waits are sped up. Both checkpoints and both restores play at real speed.
 DEMOS = {
-    "demo-single": ("demo-single-small.mp4", 27.0, 1.5, [
-        (0.0, 5.5, 4, "darknet loads YOLOv3"),
-        (5.5, 28.0, 1, "running; dump 2.82 s, process gone, restore 1.38 s, running again"),
+    "demo-single": ("demo-single-small.mp4", 27.0, 1.2, [
+        (7.0, 13.5, 1, "detector running on jetson-42"),
+        (13.5, 18.0, 1, "dump 2.82 s (14.0-16.9), process gone"),
+        (18.0, 22.0, 2, "waiting, detector stopped"),
+        (22.0, 28.0, 1, "restore 1.38 s (22.4-23.8), frame 56 then 60"),
         (28.0, 35.5, 3, "log keeps going"),
         (35.5, 40.83, 1, "same PID, summary"),
     ]),
-    "demo-migrate": ("demo-migrate-small.mp4", 45.0, 2.5, [
-        (0.0, 5.5, 4, "darknet loads YOLOv3"),
-        (5.5, 12.0, 2, "detector running on jetson-42"),
-        (12.0, 22.0, 2, "dump 2.80 s, process gone, copy starts"),
-        (22.0, 39.5, 3, "rsync 1.9 GB over 1 GbE, 17.5 s"),
-        (39.5, 47.0, 1, "restore 1.38 s on jetson-43, its own camera"),
-        (47.0, 53.0, 3, "log keeps going on jetson-43"),
+    "demo-migrate": ("demo-migrate-small.mp4", 45.0, 1.5, [
+        (10.0, 13.5, 1, "detector running on jetson-42"),
+        (13.5, 18.0, 1, "dump 2.80 s (14.3-17.1), process gone"),
+        (18.0, 39.5, 3, "rsync 1.9 GB over 1 GbE, 17.5 s"),
+        (39.5, 43.5, 1, "restore 1.38 s on jetson-43 (40.3-41.4), its own camera"),
+        (43.5, 53.0, 4, "log keeps going on jetson-43"),
         (53.0, 58.4, 1, "same PID on jetson-43, summary"),
     ]),
 }

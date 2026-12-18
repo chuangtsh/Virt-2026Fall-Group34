@@ -1,0 +1,1 @@
+Restore on Jetson forty-three, and it keeps detecting, through its own camera.

@@ -57,7 +57,7 @@
 | E11 | 完成（22:22–23:18）：原生、shim、在第 156 個 iteration 搬到 jetson-43 各 5 次；單板 restore 5 次（23:47–00:06）；重做原生、shim、單板 restore 各 5 次（00:09–01:03） | `e11_finetune.csv`、`e11_finetune_curves.csv`、`run-phase9.log`、`e11_finetune*_local.csv`、`run-phase10.log`、`e11_finetune*_rerun.csv`、`run-phase11.log` |
 
 - 檔名有 `_stale-basis` 的是無效數據：rsync 拿遠端舊的 snapshot 做差量傳輸，傳輸時間偏快。留著當紀錄，不要用。
-- 結果已經填進簡報（第 5 階段）：正式報告第 11–13 頁照三個問題整理，每個實驗的圖在備用頁第 19–24 頁。第 8–9 頁是實機 demo 影片（YOLOv3 單板 restore、跨板遷移）。
+- 結果已經填進簡報（第 5 階段）：正式報告第 9–11 頁照三個問題整理，每個實驗的圖在備用頁第 20–25 頁。第 7–8 頁是實機 demo 影片（YOLOv3 單板 restore、跨板遷移），第 12 頁說明怎麼用 AI。
 - **E11 重點**（jetson-42 → jetson-43，YOLOv3-tiny 在 coco128 上 fine-tune 300 個 iteration；中位數 [最小–最大]，各 5 次）：
 
   | | 每個 iteration | 300 個的總時間 | 最後 50 個 iteration 的平均 loss | app 開著的 GPU 裝置檔 |
@@ -689,7 +689,7 @@ ssh vision@jetson-43.local 'sleep 15; tail -3 /tmp/app.log'                     
 - **PID 被占用：** CRIU 還原時要用原本的 PID，jetson-43 上不能有同一個 PID 的程式。
 - **檔案不一致：** 兩邊的檔案或路徑不同時，回到 3.1 的第 5 步比對 checksum。
 
-**簡報第 4 頁的 demo（2026-12-12 01:30）：** 為了在 Goal 頁放真的 log，另外跑了一次 MLP 搬遷。
+**簡報 Goal 頁的 demo（2026-12-12 01:30；Goal 頁現在是備用頁第 16 頁）：** 為了在 Goal 頁放真的 log，另外跑了一次 MLP 搬遷。
 
 ```bash
 python3 scripts/bench.py migrate --to vision@192.168.11.43 --via rsync --sizes mlp --reps 1 --dir ~/snap-demo $S --tag demo
@@ -748,7 +748,7 @@ $(ls ~/gpuckpt/sysroot/ld-linux*) --library-path ~/gpuckpt/sysroot build/mlp_tra
 
 ## 第 5 階段：畫圖與填簡報
 
-- 每個實驗一張圖，放在備用頁第 19–24 頁；正式報告第 11–13 頁再把它們照三個問題整理（見下面兩條）。
+- 每個實驗一張圖，放在備用頁第 20–25 頁；正式報告第 9–11 頁再把它們照三個問題整理（見下面幾條）。
 - 圖直接畫在簡報裡（用 CSV 的數字），匯出的 PDF 才會是向量圖，所以不另外寫畫圖程式。
 - 每張圖都標註：板子、功耗模式、次數（中位數，誤差線用最小值到最大值）。
 - E5 用堆疊長條圖，分成 dump / 傳輸 / restore；E2 用折線圖。
@@ -767,6 +767,11 @@ $(ls ~/gpuckpt/sysroot/ld-linux*) --library-path ~/gpuckpt/sysroot build/mlp_tra
   - **加速：** `video/cut-demos.py` 只加速等待的部分（載入、rsync、log 捲動），畫面標「N× speed」，checkpoint 和 restore 保持原速；兩段各約 33 s。換頁時影片從頭播，PDF 匯出顯示靜止畫面。
   - **結果頁移到 11–13 頁，備用頁移到 19–24 頁。**
   - **講稿：** 重寫成影片旁白，demo 頁按影片秒數分段。給語音模型的逐字稿在 `video/narration.md` 和 `video/tts/`；用 150 wpm 試念全長約 8.9 分鐘。
+- **2026-12-19 改成 5 分鐘 demo 影片：** 課程規定 demo 影片最長 5 分鐘，評分是報告 50%（清晰度、時間、動機、創意）、實作 50%（完整性、難度、說明、AI 使用）。
+  - **正式報告：** 13 頁：Cover、Why、Gap、Architecture、Same address、How it runs、兩段 demo（第 7–8 頁）、三個問題（第 9–11 頁）、**新增「How we used AI」（第 12 頁）**、Takeaway。
+  - **移到備用頁：** Goal（第 16 頁）、Related work（第 17 頁）、Limits（第 18 頁），講稿保留；實驗圖在第 20–25 頁。
+  - **Demo 重剪：** 不放 darknet 載入；跨板那段的 dump 改成原速（原本 2×）。單板 28.0 s、跨板 28.4 s（原本各約 33 s）。
+  - **講稿：** 20 段，用 macOS Samantha 語音 150 wpm 試念（`say -v Samantha -r 150`；預設的 Siri 語音不理會 `-r`）旁白 251 s，全片約 4 分 32 秒。
 
 ## 程式狀態
 

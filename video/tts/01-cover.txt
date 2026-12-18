@@ -1,1 +1,1 @@
-Hello, everyone. In the next ten minutes, we show how we save a running CUDA program on a Jetson and resume it later, on the same board or on another one, even though the Jetson driver has no checkpoint support.
+Hello. In five minutes, we show how we save a running CUDA program on a Jetson and resume it later, even on another board, with no checkpoint support in the driver.
