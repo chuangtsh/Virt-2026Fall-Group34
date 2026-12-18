@@ -2,6 +2,7 @@
 
 課程規定 demo 影片最長 5 分鐘。評分：報告 50%（清晰度、時間、動機、創意），實作 50%（完整性、難度、說明、AI 使用：鼓勵用 AI，但要說明怎麼用）。
 影片 = 簡報第 1–13 頁加旁白，第 7、8 頁是實機 demo 影片，第 12 頁說明我們怎麼用 AI。第 14 頁以後是參考文獻和備用頁，不放進影片。
+另外那場 10 分鐘報告用另一份投影片（`presentation/slides/gpu-ckpt-jetson-talk/`），講稿在 `video/talk-10min/`。
 
 - **語音模型的輸入：** `tts/` 裡每個 `.txt` 是一段音檔，請各生成一個同名音檔（例如 `tts/02-why.txt` → `audio/02-why.wav`）。
   這些檔案已經寫成「念出來的樣子」：數字寫成英文字、縮寫拆開，語音模型不用自己猜。
@@ -9,7 +10,7 @@
 - **長度：** 用 macOS 的 Samantha 語音以每分鐘 150 字試念（`say -v Samantha -r 150`），旁白共 251 s；加上兩段 demo 影片和每頁約 1 s 的停頓，全片約 **4 分 32 秒**。
   每分鐘 135 字約 4 分 55 秒，所以語速不要比 140 慢，全片控制在 **4 分 50 秒以內**。
 - **Demo 影片：** 只加速等待的部分（rsync 複製、等待、log 捲動），畫面上有「N× speed」標示。checkpoint 和 restore 本身都是原速。
-  原始錄影在 `demo-*-small.mp4`，剪輯腳本是 `cut-demos.py`，輸出到簡報的 `assets/`。
+  原始錄影在 `video/demo-*-small.mp4`，剪輯腳本是 `video/cut-demos.py video`，輸出到 `presentation/slides/gpu-ckpt-jetson/assets/`。
 
 ## 時間表
 

@@ -6,8 +6,8 @@ https://claude.ai/artifact/27MQaUyWyyNrxHg4oC2L1i (its status section predates t
 
 ## The project in one paragraph
 
-Course final: a demo video of at most 5 minutes, graded 50% on the presentation (clarity, timing,
-motivation, creativity) and 50% on the implementation (completeness, difficulty, explanation, and
+Course final: a 10-minute talk and a demo video of at most 5 minutes, graded 50% on the
+presentation (clarity, timing, motivation, creativity) and 50% on the implementation (completeness, difficulty, explanation, and
 how we used AI tools, which the course encourages but asks teams to explain). The project:
 checkpoint a running CUDA program on a Jetson and restore it later, on the same or another board.
 NVIDIA's own tool (`cuda-checkpoint`, used by the CRIUgpu paper) does not work on Jetson: the
@@ -28,6 +28,7 @@ the CUDA VMM API to reserve one fixed 16 GB address range, so pointers inside th
 | Migration jetson-42 → jetson-43 | Works over 1 GbE and WiFi, with `--sysroot` (the boards' glibc differ) |
 | Experiments E1–E11 | All done; CSVs and logs in `results/`, write-up in `EXPERIMENTS.md` |
 | Video | 5-minute video: deck pages 1–13 (two demo videos, one page on how we used AI), then references and backup slides; PDF and PPTX in `presentation/export/`; narration in `video/narration.md` and `video/tts/`; still to be edited (below) |
+| Talk | 10-minute deck `gpu-ckpt-jetson-talk`: 15 pages (demo videos on 8–9) plus backup slides, unchanged since 2026-12-18; PDF and PPTX in `presentation/export/gpu-ckpt-jetson-talk.*`; narration in `video/talk-10min/` |
 
 ## Results in one table
 
@@ -48,8 +49,8 @@ checksum match a run that was never stopped.
 | E10 | Real detector? | darknet YOLOv3: the same 2,406 boxes native, restored and moved; +3.7% per image; restore 1.4 s vs. start over 5.2 s; moving 2 GB takes 24 s |
 | E11 | Is training progress kept? | YOLOv3-tiny fine-tuning: no jump in loss after a move (p = 0.18) or a restore (p = 0.79); restore 4.4 s, move 21 s, vs. 41 s / 110 s to restart from backup / scratch |
 
-The Goal page (backup, page 16) shows a real MLP move recorded for the talk: `results/jetson-42/demo/`.
-Pages 7–8 play screen recordings of YOLOv3 being checkpointed and restored on jetson-42, then moved
+The Goal page (page 4 of the talk, backup page 16 of the video deck) shows a real MLP move recorded
+for the talk: `results/jetson-42/demo/`. The demo pages (7–8 in the video, 8–9 in the talk) play screen recordings of YOLOv3 being checkpointed and restored on jetson-42, then moved
 to jetson-43 (originals in `video/`, cuts made by `video/cut-demos.py`).
 
 ## Machines
@@ -80,7 +81,8 @@ it with `CRIU=/opt/criu/sbin/criu`.
 
 ## What is left
 
-1. **Video:** edit the 5-minute video; steps in "Making the demo video" below.
+1. **Video:** edit the 5-minute video; steps in "Making the demo video" below. The 10-minute talk's
+   deck and narration are ready ("The 10-minute talk" below).
 2. **Related work:** the LAAS-SARA paper (hal-05497213) is still unread and not in the deck. Its
    content in the original Gemini chat was guessed, not checked.
 3. **Plan document:** its status section is out of date (shared document; update with the team).
@@ -94,11 +96,11 @@ it with `CRIU=/opt/criu/sbin/criu`.
 
 The video is at most 5 minutes: pages 1–13 of the deck, narrated by a TTS voice, with the demo
 recordings playing on pages 7 and 8. Page 12 explains how we used AI (graded). Output: mp4,
-1920×1080, 30 fps. There is no Q&A; the video ends with "Thank you" on page 13. The earlier
-10-minute version (15 pages, 22 clips) is replaced; it is still in git history (commit 6ccd5fb).
+1920×1080, 30 fps. There is no Q&A; the video ends with "Thank you" on page 13. The 10-minute
+talk is a separate deck (next section).
 
-Everything needed is in this repo: `git clone git@github.com:chuangtsh/Virt-Project.git`, branch
-`presentation-deck` until it is merged into `main` (private, so the machine needs access to it).
+Everything needed is in this repo on `main`: `git clone git@github.com:chuangtsh/Virt-Project.git`
+(private, so the machine needs access to it).
 
 | Material | Path |
 | --- | --- |
@@ -136,6 +138,24 @@ Everything needed is in this repo: `git clone git@github.com:chuangtsh/Virt-Proj
 5. **Export:** mp4, 1920×1080, 30 fps, H.264 + AAC.
 6. **Watch it once:** the narration matches the screen (畫面上 column of the timeline), no clips
    overlap, and the total is under 4:50 (the limit is 5:00).
+
+## The 10-minute talk
+
+A separate deck, `presentation/slides/gpu-ckpt-jetson-talk/`: the 15-page talk as it was on
+2026-12-18 (cover with team names, demo videos on pages 8–9, "Thank you" on page 15), then
+references and backup slides. Its speaker notes are its script.
+
+| Material | Path |
+| --- | --- |
+| Slides | `presentation/export/gpu-ckpt-jetson-talk.pdf` (also `.pptx`); live: `npm run dev`, deck `gpu-ckpt-jetson-talk` |
+| Narration, 22 clips, if it is recorded | `video/talk-10min/tts/*.txt` |
+| Timeline, cue times on pages 8–9, pronunciation, full script | `video/talk-10min/narration.md` |
+| Page 8 and 9 demos (33.2 s, 32.9 s) | `presentation/slides/gpu-ckpt-jetson-talk/assets/demo-single.mp4`, `demo-migrate.mp4` |
+
+Recorded, it follows the same steps as the demo video with pages 1–15, the 22 clips and the cue
+times in its own `narration.md`; it comes to about 8.8 minutes at 150 words per minute and must
+stay under 10. The demo cuts differ between the two decks: `video/cut-demos.py talk` makes the
+talk's, `video/cut-demos.py video` the video's.
 
 Do not record the deck in a browser instead: it uses Apple's system fonts, so the layout shifts on
 Linux, and Chromium cannot play the demo videos (no H.264). If you must, use Google Chrome and

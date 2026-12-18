@@ -1,0 +1,1 @@
+To close: a layer between the program and the GPU turns closed driver state into state we own. That is what lets us save it and move it, on a board whose driver cannot. It is exact, cheap per call, and worth it whenever the state is slow to rebuild. Thank you.

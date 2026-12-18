@@ -1,0 +1,1 @@
+The tools that exist need driver support. NVIDIA's CUDA checkpoint tool works with desktop and server drivers, but the Jetson driver has no checkpoint functions at all; we checked on both boards. The stock Jetson kernel also has kree-you support turned off. And edge migration work only moves CPU containers. GPU state on the edge is the missing piece.

@@ -57,7 +57,7 @@
 | E11 | 完成（22:22–23:18）：原生、shim、在第 156 個 iteration 搬到 jetson-43 各 5 次；單板 restore 5 次（23:47–00:06）；重做原生、shim、單板 restore 各 5 次（00:09–01:03） | `e11_finetune.csv`、`e11_finetune_curves.csv`、`run-phase9.log`、`e11_finetune*_local.csv`、`run-phase10.log`、`e11_finetune*_rerun.csv`、`run-phase11.log` |
 
 - 檔名有 `_stale-basis` 的是無效數據：rsync 拿遠端舊的 snapshot 做差量傳輸，傳輸時間偏快。留著當紀錄，不要用。
-- 結果已經填進簡報（第 5 階段）：正式報告第 9–11 頁照三個問題整理，每個實驗的圖在備用頁第 20–25 頁。第 7–8 頁是實機 demo 影片（YOLOv3 單板 restore、跨板遷移），第 12 頁說明怎麼用 AI。
+- 結果已經填進簡報（第 5 階段）：正式報告第 9–11 頁照三個問題整理，每個實驗的圖在備用頁第 20–25 頁。第 7–8 頁是實機 demo 影片（YOLOv3 單板 restore、跨板遷移），第 12 頁說明怎麼用 AI。這是 5 分鐘 demo 影片那份；10 分鐘報告那份（`gpu-ckpt-jetson-talk`）頁碼不變：結果第 11–13 頁，demo 第 8–9 頁，實驗圖第 19–24 頁。
 - **E11 重點**（jetson-42 → jetson-43，YOLOv3-tiny 在 coco128 上 fine-tune 300 個 iteration；中位數 [最小–最大]，各 5 次）：
 
   | | 每個 iteration | 300 個的總時間 | 最後 50 個 iteration 的平均 loss | app 開著的 GPU 裝置檔 |
@@ -772,6 +772,7 @@ $(ls ~/gpuckpt/sysroot/ld-linux*) --library-path ~/gpuckpt/sysroot build/mlp_tra
   - **移到備用頁：** Goal（第 16 頁）、Related work（第 17 頁）、Limits（第 18 頁），講稿保留；實驗圖在第 20–25 頁。
   - **Demo 重剪：** 不放 darknet 載入；跨板那段的 dump 改成原速（原本 2×）。單板 28.0 s、跨板 28.4 s（原本各約 33 s）。
   - **講稿：** 20 段，用 macOS Samantha 語音 150 wpm 試念（`say -v Samantha -r 150`；預設的 Siri 語音不理會 `-r`）旁白 251 s，全片約 4 分 32 秒。
+  - **10 分鐘報告另成一份：** 原本 15 頁的版本原封不動放到 `presentation/slides/gpu-ckpt-jetson-talk/`（匯出 `gpu-ckpt-jetson-talk.pdf`、`.pptx`），講稿在 `video/talk-10min/`，demo 是原本約 33 s 的剪法（`cut-demos.py talk`）。
 
 ## 程式狀態
 

@@ -2385,7 +2385,7 @@ const References: Page = () => (
 );
 
 export const meta: SlideMeta = {
-  title: 'Lightweight GPU checkpoint and instant restore on Jetson',
+  title: 'GPU checkpoint on Jetson · 5-minute demo video',
   createdAt: '2026-12-11T08:03:21.728Z',
 };
 
