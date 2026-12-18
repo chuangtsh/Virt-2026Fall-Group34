@@ -1,0 +1,1 @@
+Does it work? Restore is exact: all twenty restored training runs match a run never stopped, down to every loss value, and the detector finds the same two thousand four hundred and six boxes, restored or moved. The limit is coverage: only one of thirty-one NVIDIA samples can be checkpointed today.

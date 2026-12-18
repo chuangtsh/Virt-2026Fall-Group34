@@ -407,7 +407,7 @@ const Constraint = ({ label, text }: { label: string; text: string }) => (
 );
 
 const Goal: Page = () => (
-  <Frame eyebrow="Goal" title="Stop on one board, resume on the other">
+  <Frame eyebrow="Backup · Goal" title="Stop on one board, resume on the other">
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       <LogCard host="jetson-42 · training">
         <LogLine>iter    200 loss 0.00585247</LogLine>
@@ -1025,7 +1025,7 @@ const RelRow = ({
 );
 
 const Related: Page = () => (
-  <Frame eyebrow="Related work" title="Where this project sits">
+  <Frame eyebrow="Backup · Related work" title="Where this project sits">
     <div style={{ ...relGrid, paddingBottom: 12 }}>
       <Label>System</Label>
       <Label>Captures GPU state by</Label>
@@ -2166,7 +2166,7 @@ const ListCard = ({ title, tone, children }: { title: string; tone: 'gap' | 'pla
 );
 
 const Limits: Page = () => (
-  <Frame eyebrow="Scope" title="Limits, and what comes next">
+  <Frame eyebrow="Backup · Scope" title="Limits, and what comes next">
     <div style={{ display: 'flex', gap: 40 }}>
       <ListCard title="Limits" tone="gap">
         <li style={{ marginBottom: 14 }}>
@@ -2193,6 +2193,84 @@ const Limits: Page = () => (
       Compression gains little here: 1.00–1.12× (E4).
     </p>
     <Sources>[1] CRIUgpu, arXiv:2502.16631, §4.4 · [2] PhoenixOS, §6</Sources>
+  </Frame>
+);
+
+/* ---------- how we used AI ---------- */
+
+const AiCard = ({
+  label,
+  head,
+  highlight,
+  children,
+}: {
+  label: string;
+  head: string;
+  highlight?: boolean;
+  children: ReactNode;
+}) => (
+  <div
+    style={{
+      flex: 1,
+      boxSizing: 'border-box',
+      padding: '26px 32px 28px',
+      borderRadius: 'var(--osd-radius)',
+      border: `2px solid ${highlight ? 'var(--osd-accent)' : ink.rule}`,
+      background: highlight ? ink.accentSoft : ink.card,
+    }}
+  >
+    <Label color={highlight ? 'var(--osd-accent)' : ink.muted}>{label}</Label>
+    <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.2, marginTop: 10 }}>{head}</div>
+    <ul style={{ margin: '20px 0 0', paddingLeft: 28, listStyle: 'disc', fontSize: 28, lineHeight: 1.4 }}>
+      {children}
+    </ul>
+  </div>
+);
+
+const aiItem: CSSProperties = { marginBottom: 16 };
+
+const UsingAI: Page = () => (
+  <Frame eyebrow="How we built it" title="How we used AI, and how we checked it">
+    <div style={{ display: 'flex', gap: 40 }}>
+      <AiCard label="What the AI did" head="Claude Code, a coding agent">
+        <li style={aiItem}>
+          Wrote the shim, proxy, <Code>gpuckpt</Code> and test programs with us
+        </li>
+        <li style={aiItem}>Built the kernel and ran all 11 experiments over ssh</li>
+        <li>Drafted the charts, slides, demo cuts and this narration</li>
+      </AiCard>
+      <AiCard label="What we decided" head="Rules for shared lab boards">
+        <li style={aiItem}>Other teams share these boards: nothing gets upgraded</li>
+        <li style={aiItem}>Reboots, the kernel install and the shared RTX 4090 only with our OK</li>
+        <li>Each change logged with its undo</li>
+      </AiCard>
+      <AiCard label="How we checked it" head="Measured, not taken on trust" highlight>
+        <li style={aiItem}>A restore passes only if every output matches a run never stopped</li>
+        <li style={aiItem}>
+          Every number here comes from a CSV in <Code>results/</Code>
+        </li>
+        <li>Gemini’s first plan guessed one paper’s content and its timings: we use neither</li>
+      </AiCard>
+    </div>
+    <div style={{ marginTop: 36 }}>
+      <Label>Our loop, for every step</Label>
+      <div style={{ display: 'flex', gap: 40, marginTop: -4 }}>
+        {[
+          'We set goals and limits',
+          'The agent writes the code and runs it',
+          'We approve anything risky',
+          'The result must pass a check set in advance',
+        ].map((text, i) => (
+          <div key={text} style={{ flex: 1 }}>
+            <FlowStep n={i + 1}>{text}</FlowStep>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p style={{ fontSize: 24, lineHeight: 1.45, color: ink.muted, margin: '26px 0 0' }}>
+      Also used: Gemini for the first project plan, and a text-to-speech voice for this narration. Our commits
+      name Claude as co-author.
+    </p>
   </Frame>
 );
 
@@ -2307,37 +2385,38 @@ const References: Page = () => (
 );
 
 export const meta: SlideMeta = {
-  title: 'Lightweight GPU checkpoint and instant restore on Jetson',
+  title: 'GPU checkpoint on Jetson · 5-minute demo video',
   createdAt: '2026-12-11T08:03:21.728Z',
 };
 
 export const notes: (string | undefined)[] = [
-  `Hello, everyone. In the next ten minutes, we show how we save a running CUDA program on a Jetson and resume it later, on the same board or on another one, even though the Jetson driver has no checkpoint support.`,
-  `Why checkpoint a GPU program at all? In datacenters, failures are routine: training Llama 3.1 was interrupted 419 times in 54 days, mostly by hardware. An edge board has its own reasons. It runs unattended, on power that can fail; our own lab lost power in the middle of our experiments. Work may have to move to another board, for maintenance or for free GPU memory. And a detector is slow to load, so bringing it back warm saves time. Hardest to lose is what the board learned itself, like a model fine-tuned on local data: you cannot download that again.`,
-  `The tools that exist need driver support. NVIDIA's cuda-checkpoint works with desktop and server drivers, but the Jetson driver has no checkpoint functions at all; we checked on both boards. The stock Jetson kernel also has CRIU support turned off. And edge migration work only moves CPU containers. GPU state on the edge is the missing piece.`,
+  `Hello. In five minutes, we show how we save a running CUDA program on a Jetson and resume it later, even on another board, with no checkpoint support in the driver.`,
+  `Why checkpoint a GPU program? Training Llama 3.1 was interrupted 419 times in 54 days. Edge boards run unattended, on power that can fail; our lab lost power mid-experiment. Work may need to move to another board. And what a board learned on its own cannot be downloaded again.`,
+  `Existing tools need the driver. NVIDIA's cuda-checkpoint, which CRIUgpu builds on, runs on datacenter drivers; the Jetson driver has no checkpoint API, and its stock kernel has CRIU turned off.`,
+  `Our key idea is API remoting. A small shim, loaded with LD_PRELOAD, replaces the CUDA runtime in the unchanged app and forwards every call to a proxy. Only the proxy opens the GPU. So CRIU can freeze the app like any process, and the proxy saves GPU memory itself, like a hypervisor's device model.`,
+  `The catch: the app keeps raw GPU pointers, and CRIU restores them unchanged, so every buffer must come back at the same address, even on another board. The proxy reserves one fixed 16 GB range with CUDA's virtual memory API, and maps each buffer back at its old offset.`,
+  `A checkpoint drains GPU work, saves buffers and kernels, and lets CRIU freeze the app; restore is the reverse. Just running CRIU on a Jetson took real work: a rebuilt kernel with five CRIU options and matching GPU modules, and CRIU built from source, because apt's version crashed on every restore.`,
+  `The video starts with the page (28.0 s). Say each line at its time:
+[0:00] YOLOv3 in darknet, unchanged, detecting objects on jetson-42.
+[0:06.5] Checkpoint: 1.25 GB in 2.8 seconds, and the process is gone.
+[0:13.0] Restore takes 1.4 seconds, and it carries on where it stopped: frame 56, then frame 60.
+[0:21.5] Same process ID. The program never knew it was stopped.`,
+  `The video starts with the page (28.4 s). Say each line at its time:
+[0:00] Now we move it to the other board.
+[0:03.5] Checkpoint on jetson-42, as before.
+[0:08.0] The 1.9 GB snapshot crosses gigabit Ethernet in 17.5 seconds.
+[0:15.2] Restore on jetson-43, and it keeps detecting, through its own camera.
+[0:21.5] Same process ID, on another board. Downtime: 21.7 seconds.`,
+  `Does it work? Restore is exact: all 20 restored training runs match a run never stopped, down to every loss value, and the detector finds the same 2,406 boxes, restored or moved. The limit is coverage: only 1 of 31 NVIDIA samples can be checkpointed today.`,
+  `What does it cost? Saving 2 GB takes about 3 seconds; moving them, 24, mostly on the network. Each call that waits pays 16 microseconds: 2 to 4 percent on real work. And on an RTX 4090, we are not slower than the driver route: 2.3 against 2.9 seconds.`,
+  `When is it worth it? When state is slow to rebuild. A restored detector is back 3.5 times sooner than a fresh start, but moving it does not pay. Training does: a restore keeps all progress in 4.4 seconds; redoing it from darknet's backup takes 41.`,
+  `How did we use AI? Claude Code, a coding agent, wrote the code with us, built the kernel, ran all 11 experiments over SSH, and drafted these slides and this script. We set the rules: other teams share these boards, so nothing was upgraded, and every reboot needed our OK. And we took nothing on trust: a restore passes only if it matches a run never stopped, and when Gemini's first plan guessed a paper and its timings, we left them out.`,
+  `A layer between the program and the GPU turns closed driver state into state we own: exact, cheap per call, and worth it whenever state is slow to rebuild. Thank you.`,
+  undefined,
+  undefined,
   `Here is our goal, shown with a real run. A training program runs on jetson-42. We checkpoint it after iteration 240, copy the 19 MB snapshot over Ethernet, and restore it on jetson-43, whose next log line is iteration 260. Downtime: 1.25 seconds. The pass condition is strict: every loss value must equal a run that was never stopped. All 76 do, and so does the final weight checksum. Three constraints: the program is unchanged, we only add LD_PRELOAD; we use no driver support; and the CPU side is plain CRIU.`,
-  `The key idea is virtualization by API remoting. A small shim replaces the CUDA runtime inside the app, and forwards every call over a Unix socket to a proxy process. Only the proxy opens the GPU. So the app becomes an ordinary process that CRIU can freeze, and the proxy saves GPU memory itself. It is the hypervisor's device model again: the guest sees a virtual device, and the host owns the real one. rCUDA and Cricket used the same split for remote GPUs.`,
-  `One problem makes or breaks this. The app keeps raw GPU pointers in its own memory, and CRIU restores those bytes unchanged. So every buffer must come back at exactly the same address, even on the other board. At start-up, the proxy reserves one fixed 16 GB range with CUDA's virtual memory API, and places every buffer inside it. On restore, a new proxy reserves the same range, and maps each buffer back at its old offset. NVIDIA's cuda-checkpoint does the same, inside the driver.`,
-  `Checkpoint: the proxy drains queued GPU work, the shim disconnects, the proxy writes buffers and kernels to a file, and CRIU freezes the app. Restore is the reverse, and the app continues at its next CUDA call. Migration is checkpoint, copy, restore. Getting CRIU to run on a Jetson was real work: we rebuilt the kernel with five CRIU options and matching GPU modules, as a second boot entry. And apt's CRIU crashed on every restore, so we built CRIU 4.3.1 from source. Let's see it on a real program.`,
-  `The video starts with the page (33 s). Say each line at its time:
-[0:00] This is YOLOv3 in darknet, unchanged, detecting objects in a camera feed on jetson-42.
-[0:08.8] Now we checkpoint it: 1.25 GB of GPU memory and the process, saved in 2.8 seconds. The detector is gone.
-[0:18.6] Restore takes 1.4 seconds, and it carries on where it stopped: frame 56, then frame 60.
-[0:26.5] Same process ID. The program never knew it was stopped.`,
-  `The video starts with the page (33 s). Say each line at its time:
-[0:00] Now we move the same detector to the other board.
-[0:04.6] Checkpoint on jetson-42, as before.
-[0:08.6] The 1.9 GB snapshot crosses gigabit Ethernet in 17.5 seconds, shown three times faster.
-[0:16.8] Restore on jetson-43, and it keeps detecting, through jetson-43's own camera.
-[0:24.6] Same process ID, on another board. Downtime: 21.7 seconds, mostly the copy.`,
   `Where does this sit? CRIUgpu builds on NVIDIA's driver-level checkpoint: no cost per call, but it needs datacenter drivers. PhoenixOS intercepts CUDA calls like we do, on A800 servers. Cricket is the closest earlier design. We are the only one aimed at an edge board with no driver API. The CRIUgpu paper's main argument against interception is this quote: it costs something on every call. That is fair. On Jetson there is no other way in, so instead of arguing, we measured it, and ran the driver route next to ours.`,
-  `Three questions. First: does it work? Restore is exact. All 20 restored training runs match a run never stopped, every loss and the weight checksum. So do 77 memory images up to 3 GB, 5 runs moved to the other board, and 3 restores after the real power cut. The detector from the demo finds the same 2,406 boxes on 100 images, whether restored or moved. Fine-tuning shows no jump in loss after a move. Where it stops is coverage: of 31 NVIDIA samples, only one can be checkpointed today, because we forward only part of CUDA. Two missing features block 16 more.`,
-  `Second: what does it cost? Saving grows linearly with GPU memory, about 650 MB per second, so 2 GB dump in about 3 seconds. Moving is dominated by the network: 2 GB take 24 seconds on gigabit Ethernet, 19 of them on the wire; you saw that in the demo. Now, the CRIUgpu critique. A call that waits for the proxy pays one socket round trip, about 16 microseconds; calls that don't wait, 1 to 4. On real work, that is 2 to 4 percent. And against the driver route, NVIDIA's cuda-checkpoint plus CRIU on an RTX 4090, we are not slower: 2.3 against 2.9 seconds to dump, 0.6 against 1.2 to restore, because the driver route copies GPU memory twice.`,
-  `Third: when is it worth it? It depends on how hard the state is to rebuild. The detector: a restore brings it back in 1.4 seconds, 3.5 times sooner than starting over. But moving it is not worth it: over 20 seconds, as you saw, while the target could start its own copy in 5. Training is different. Stopped in iteration 156, restarting from darknet's backup redoes 55 iterations, 41 seconds; from scratch, 110. Restoring costs 4.4 seconds, moving 21, and both keep the progress and the optimizer's momentum. So the rule: restore whenever rebuilding is slower than loading back; move only what the target cannot rebuild.`,
   `Limits. We forward only part of CUDA, so cuDNN and PyTorch don't run yet. Big copies cross a socket at about 2 GB per second. And both boards need the same software and a free process ID. Next: device queries and header variables, which would unblock 16 more programs. And one idea straight from this course: our migration is stop-and-copy. Since the network dominates, the next step is pre-copy, like VM live migration: send the snapshot while the app still runs, and skip what the target already has.`,
-  `To close: a layer between the program and the GPU turns closed driver state into state we own. That is what lets us save it and move it, on a board whose driver cannot. It is exact, cheap per call, and worth it whenever the state is slow to rebuild. Thank you.`,
-  undefined,
-  undefined,
   `Eleven experiments, each answering one question. Every number is the median of five runs, and the bars on the charts show the fastest and slowest run. They feed the talk's three questions: does it work (E1, E8 to E11), what does it cost (E2, E4 to E7), and when is it worth it (E3, E10, E11)? E8 to E11 came out of looking for holes in our own argument: a real power cut, code we did not write, a real detector, and real training. E7 ran on an x86 workstation with an RTX 4090, since the Jetson driver has no checkpoint API to compare with; everything else ran on the boards. Migration is measured over both 1 GbE and WiFi; we dropped USB, since it adds a medium but not an argument.`,
   `E1: all 20 restored runs are identical to a run that never stopped: every loss value and the final weight checksum, on both boards, in full and GPU-only mode, paused at five different points. All 77 memfill restores verified too, five training runs moved from jetson-42 to jetson-43 finished with the same losses, and three restores after a real power cut matched as well; more on that in two slides.
 E2: cost grows linearly with GPU memory. 2 GB: dump 3.2 s, restore 1.5 s. CRIU's part stays at about 0.06 s, so the cost is moving GPU memory, about 650 MB/s on save. The edge-specific point is memory, not time: CPU and GPU share 7.6 GB, so the GPU state and its copy on the way to disk compete for the same RAM. A 3 GB dump already peaks at 6 GB, so in practice the ceiling is about 40 percent of the board's memory. That is also why restore bends up at 3 GB, with one slow run: the snapshot no longer fits in the page cache. We stopped at 3 GB because these boards are shared.`,
@@ -2358,20 +2437,21 @@ export default [
   Cover,
   Why,
   Gap,
-  Goal,
   Architecture,
   SameAddress,
   Flow,
   DemoRestore,
   DemoMigrate,
-  Related,
   QWork,
   QCost,
   QWorth,
-  Limits,
+  UsingAI,
   Takeaway,
   References,
   Backup,
+  Goal,
+  Related,
+  Limits,
   Experiments,
   ResultsExact,
   ResultsTime,

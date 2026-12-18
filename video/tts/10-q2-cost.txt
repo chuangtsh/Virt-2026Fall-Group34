@@ -1,0 +1,1 @@
+What does it cost? Saving two gigabytes takes about three seconds; moving them, twenty-four, mostly on the network. Each call that waits pays sixteen microseconds: two to four percent on real work. And on an R T X forty-ninety, we are not slower than the driver route: two point three against two point nine seconds.

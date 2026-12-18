@@ -1,0 +1,1 @@
+Our key idea is A P I remoting. A small shim, loaded with L D preload, replaces the CUDA runtime in the unchanged app and forwards every call to a proxy. Only the proxy opens the GPU. So kree-you can freeze the app like any process, and the proxy saves GPU memory itself, like a hypervisor's device model.

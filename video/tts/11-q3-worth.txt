@@ -1,0 +1,1 @@
+When is it worth it? When state is slow to rebuild. A restored detector is back three and a half times sooner than a fresh start, but moving it does not pay. Training does: a restore keeps all progress in four point four seconds; redoing it from darknet's backup takes forty-one.

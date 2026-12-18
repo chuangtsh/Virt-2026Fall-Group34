@@ -1,0 +1,1 @@
+The catch: the app keeps raw GPU pointers, and kree-you restores them unchanged, so every buffer must come back at the same address, even on another board. The proxy reserves one fixed sixteen gigabyte range with CUDA's virtual memory A P I, and maps each buffer back at its old offset.
