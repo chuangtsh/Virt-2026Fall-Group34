@@ -1,0 +1,295 @@
+{
+ "01-cover": [
+  [
+   0.0,
+   1.801,
+   "Hello. In five minutes,"
+  ],
+  [
+   1.801,
+   7.704,
+   "we show how we save a running CUDA program on a Jetson and resume it later,"
+  ],
+  [
+   7.704,
+   12.076,
+   "even on another board, with no checkpoint support in the driver."
+  ]
+ ],
+ "02-why": [
+  [
+   0.02,
+   2.883,
+   "Why checkpoint a GPU program?"
+  ],
+  [
+   2.883,
+   8.788,
+   "Training Llama 3.1 was interrupted 419 times in 54 days."
+  ],
+  [
+   8.788,
+   15.033,
+   "Edge boards run unattended, on power that can fail; our lab lost power mid-experiment."
+  ],
+  [
+   15.033,
+   17.335,
+   "Work may need to move to another board."
+  ],
+  [
+   17.335,
+   21.168,
+   "And what a board learned on its own cannot be downloaded again."
+  ]
+ ],
+ "03-gap": [
+  [
+   0.0,
+   2.562,
+   "Existing tools need the driver."
+  ],
+  [
+   2.562,
+   9.229,
+   "NVIDIA's cuda-checkpoint tool, which CRIUgpu builds on, runs on datacenter drivers;"
+  ],
+  [
+   9.229,
+   14.603,
+   "the Jetson driver has no checkpoint API, and its stock kernel has CRIU turned off."
+  ]
+ ],
+ "04-architecture": [
+  [
+   0.0,
+   3.223,
+   "Our key idea is API remoting."
+  ],
+  [
+   3.223,
+   6.286,
+   "A small shim, loaded with LD_PRELOAD,"
+  ],
+  [
+   6.286,
+   12.311,
+   "replaces the CUDA runtime in the unchanged app and forwards every call to a proxy."
+  ],
+  [
+   12.311,
+   14.673,
+   "Only the proxy opens the GPU."
+  ],
+  [
+   14.673,
+   20.238,
+   "So CRIU can freeze the app like any process, and the proxy saves GPU memory itself,"
+  ],
+  [
+   20.238,
+   22.649,
+   "like a hypervisor's device model."
+  ]
+ ],
+ "05-same-address": [
+  [
+   0.08,
+   5.842,
+   "The catch: the app keeps raw GPU pointers, and CRIU restores them unchanged,"
+  ],
+  [
+   5.842,
+   10.883,
+   "so every buffer must come back at the same address, even on another board."
+  ],
+  [
+   10.883,
+   16.725,
+   "The proxy reserves one fixed 16 GB range with CUDA's virtual memory API,"
+  ],
+  [
+   16.725,
+   19.896,
+   "and maps each buffer back at its old offset."
+  ]
+ ],
+ "06-flow": [
+  [
+   0.0,
+   6.428,
+   "A checkpoint drains GPU work, saves buffers and kernels, and lets CRIU freeze the app;"
+  ],
+  [
+   6.428,
+   11.034,
+   "restore is the reverse. Just running CRIU on a Jetson took real work:"
+  ],
+  [
+   11.034,
+   15.459,
+   "a rebuilt kernel with five CRIU options and matching GPU modules,"
+  ],
+  [
+   15.459,
+   19.994,
+   "and CRIU built from source, because apt's version crashed on every restore."
+  ]
+ ],
+ "07a-demo-restore": [
+  [
+   0.0,
+   6.458,
+   "YOLOv3 in darknet, unchanged, detecting objects on jetson-42."
+  ]
+ ],
+ "07b-demo-restore": [
+  [
+   0.0,
+   6.499,
+   "Checkpoint: 1.25 GB in 2.8 seconds, and the process is gone."
+  ]
+ ],
+ "07c-demo-restore": [
+  [
+   0.04,
+   8.266,
+   "Restore takes 1.4 seconds, and it carries on where it stopped: frame 56, then frame 60."
+  ]
+ ],
+ "07d-demo-restore": [
+  [
+   0.081,
+   4.47,
+   "Same process ID. The program never knew it was stopped."
+  ]
+ ],
+ "08a-demo-migrate": [
+  [
+   0.001,
+   2.772,
+   "Now we move it to the other board."
+  ]
+ ],
+ "08b-demo-migrate": [
+  [
+   0.161,
+   3.639,
+   "Checkpoint on jetson-42, as before."
+  ]
+ ],
+ "08c-demo-migrate": [
+  [
+   0.0,
+   7.194,
+   "The 1.9 GB snapshot crosses gigabit Ethernet in 17.5 seconds."
+  ]
+ ],
+ "08d-demo-migrate": [
+  [
+   0.141,
+   5.973,
+   "Restore on jetson-43, and it keeps detecting, through its own camera."
+  ]
+ ],
+ "08e-demo-migrate": [
+  [
+   0.08,
+   3.383,
+   "Same process ID, on another board."
+  ],
+  [
+   3.383,
+   6.796,
+   "Downtime: 21.7 seconds."
+  ]
+ ],
+ "09-q1-work": [
+  [
+   0.02,
+   6.708,
+   "Does it work? Restore is exact: all 20 restored training runs match a run never stopped,"
+  ],
+  [
+   6.708,
+   12.354,
+   "down to every loss value, and the detector finds the same 2,406 boxes,"
+  ],
+  [
+   12.354,
+   15.638,
+   "restored or moved. The limit is coverage:"
+  ],
+  [
+   15.638,
+   19.913,
+   "only 1 of 31 NVIDIA samples can be checkpointed today."
+  ]
+ ],
+ "10-q2-cost": [
+  [
+   0.0,
+   6.285,
+   "What does it cost? Saving 2 GB takes about 3 seconds; moving them, 24,"
+  ],
+  [
+   6.285,
+   11.269,
+   "mostly on the network. Each call that waits pays 16 microseconds:"
+  ],
+  [
+   11.269,
+   13.872,
+   "2 to 4 percent on real work."
+  ],
+  [
+   13.872,
+   18.716,
+   "And on an RTX 4090, we are not slower than the driver route:"
+  ],
+  [
+   18.716,
+   21.527,
+   "2.3 against 2.9 seconds."
+  ]
+ ],
+ "11-q3-worth": [
+  [
+   0.02,
+   4.344,
+   "When is it worth it? When state is slow to rebuild."
+  ],
+  [
+   4.344,
+   9.428,
+   "A restored detector is back 3.5 times sooner than a fresh start,"
+  ],
+  [
+   9.428,
+   12.671,
+   "but moving it does not pay. Training does:"
+  ],
+  [
+   12.671,
+   16.394,
+   "a restore keeps all progress in 4.4 seconds;"
+  ],
+  [
+   16.394,
+   20.067,
+   "redoing it from darknet's backup takes 41."
+  ]
+ ],
+ "13-takeaway": [
+  [
+   0.02,
+   5.909,
+   "A layer between the program and the GPU turns closed driver state into state we own:"
+  ],
+  [
+   5.909,
+   11.988,
+   "exact, cheap per call, and worth it whenever state is slow to rebuild. Thank you."
+  ]
+ ]
+}

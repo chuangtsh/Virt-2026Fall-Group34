@@ -53,7 +53,7 @@
 | LD_PRELOAD | L D preload | |
 | API / ID / SSH / RTX | A P I / I D / S S H / R T X | |
 | RTX 4090 | R T X forty-ninety | |
-| YOLOv3 | YOLO version three | |
+| YOLOv3 | Yo-lo version three | 分開念 yo-lo，字幕仍寫 YOLOv3 |
 | jetson-42 / jetson-43 | Jetson forty-two / forty-three | |
 | 1 GbE | gigabit Ethernet | |
 | GB / µs | gigabytes / microseconds | |
